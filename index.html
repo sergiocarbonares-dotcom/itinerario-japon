@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Itinerario Japón — 27 oct · 17 nov (anti-masificaciones)</title>
+  <style>
+    :root{
+      --bg:#0b0f14;--card:#111826;--muted:#93a4b8;--text:#e8eef7;--accent:#6ee7ff;--accent2:#a78bfa;
+      --good:#34d399;--warn:#fbbf24;--bad:#fb7185;--line:rgba(255,255,255,.10);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;background:
+      radial-gradient(1000px 600px at 10% 10%, rgba(167,139,250,.18), transparent 50%),
+      radial-gradient(900px 520px at 90% 20%, rgba(110,231,255,.14), transparent 55%),var(--bg);
+      color:var(--text);line-height:1.45}
+    a{color:var(--accent)}
+    a.maplink{color:var(--accent);text-decoration:none;border-bottom:1px dashed rgba(110,231,255,.35)}
+    a.maplink:hover{border-bottom-color:rgba(110,231,255,.7)}
+    header{padding:26px 18px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,15,20,.82);backdrop-filter:blur(10px);z-index:10}
+    .wrap{max-width:1100px;margin:0 auto}
+    .title{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+    h1{font-size:20px;margin:0 0 6px}
+    .sub{color:var(--muted);font-size:13px;margin:0}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+    .pill{border:1px solid var(--line);background:rgba(255,255,255,.04);padding:8px 10px;border-radius:999px;color:var(--text);font-size:13px;display:flex;gap:8px;align-items:center}
+    .pill b{font-weight:700}
+    .btn{border:1px solid var(--line);background:rgba(255,255,255,.06);padding:8px 10px;border-radius:10px;color:var(--text);cursor:pointer;font-size:13px}
+    .btn:hover{background:rgba(255,255,255,.10)}
+    main{padding:18px}
+    .grid{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+    @media (max-width:980px){.grid{grid-template-columns:1fr}}
+    .card{background:rgba(17,24,38,.88);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .card h2{font-size:14px;margin:0;padding:14px 14px 10px;border-bottom:1px solid var(--line)}
+    .card .content{padding:12px 14px}
+    .kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .kpi .box{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:14px;padding:10px}
+    .kpi .lbl{color:var(--muted);font-size:12px}
+    .kpi .val{font-size:13px;margin-top:4px}
+    .nav{max-height:calc(100vh - 140px);overflow:auto;padding:8px 8px 12px}
+    .nav .group{margin:10px 6px 12px}
+    .nav .group .gttl{color:var(--muted);font-size:12px;margin:6px 8px}
+    .nav a{display:block;padding:9px 10px;border-radius:12px;text-decoration:none;color:var(--text);border:1px solid transparent}
+    .nav a:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.10)}
+    details.day{border:1px solid var(--line);border-radius:16px;background:rgba(17,24,38,.78);margin:0 0 12px;overflow:hidden}
+    details.day summary{list-style:none;cursor:pointer;padding:14px 14px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+    details.day summary::-webkit-details-marker{display:none}
+    .sum-left{display:flex;gap:12px;align-items:flex-start}
+    .badge{min-width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg, rgba(110,231,255,.18), rgba(167,139,250,.18));border:1px solid rgba(255,255,255,.10);font-weight:800}
+    .sum-title{font-weight:800}
+    .sum-meta{color:var(--muted);font-size:12px;margin-top:2px}
+    .sum-right{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    .tag{font-size:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);border-radius:999px;padding:6px 10px;color:var(--text);white-space:nowrap}
+    .tag.good{border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.10)}
+    .tag.warn{border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.10)}
+    .day-body{padding:12px 14px 16px;border-top:1px solid var(--line)}
+    table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}
+    th,td{padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+    th{font-size:12px;color:var(--muted);text-align:left;background:rgba(255,255,255,.03)}
+    tr:last-child td{border-bottom:none}
+    .mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace}
+    .note{border:1px dashed rgba(255,255,255,.18);background:rgba(255,255,255,.03);border-radius:14px;padding:10px;color:var(--muted);font-size:13px;margin-top:10px}
+    .note b{color:var(--text)}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+    @media (max-width:780px){.two-col{grid-template-columns:1fr}}
+    .callout{border:1px solid rgba(110,231,255,.18);background:rgba(110,231,255,.06);border-radius:16px;padding:12px;margin:12px 0 0}
+    .callout h3{margin:0 0 8px;font-size:13px}
+    .callout ul{margin:0;padding-left:18px;color:var(--muted)}
+    .callout li{margin:6px 0}
+    footer{padding:18px;color:var(--muted);border-top:1px solid var(--line)}
+    @media print{header,.nav,.toolbar{display:none!important}body{background:#fff;color:#111}details.day{break-inside:avoid;background:#fff;border-color:#ddd}.card{box-shadow:none;border-color:#ddd}table{border-color:#ddd}th,td{border-color:#eee}.tag{border-color:#ddd;background:#f7f7f7;color:#111}.note,.callout{border-color:#ddd;background:#fafafa}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="title">
+      <div>
+        <h1>Itinerario Japón — 27 de octubre · 17 de noviembre</h1>
+        <p class="sub">Reordenado para minimizar masificaciones (momiji), con horarios, precios, pases y logística.</p>
+      </div>
+      <div class="toolbar">
+        <span class="pill"><b>Tokio</b> 27 oct–4 nov</span>
+        <span class="pill"><b>Alpes</b> 5–7 nov</span>
+        <span class="pill"><b>Kioto</b> 7–11 nov</span>
+        <span class="pill"><b>Osaka</b> 12–15 nov</span>
+        <span class="pill"><b>Hiroshima</b> 16–17 nov</span>
+        <button class="btn" id="expandAll">Expandir todo</button>
+        <button class="btn" id="collapseAll">Contraer todo</button>
+        <button class="btn" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="grid">
+    <aside class="card">
+      <h2>Resumen operativo (actualizado)</h2>
+      <div class="content">
+        <div class="kpi">
+          <div class="box"><div class="lbl">Tokio</div><div class="val">Tokyo Subway Pass 72h × <b>1</b> (28–30 oct) + IC + JR Yamanote</div></div>
+          <div class="box"><div class="lbl">Nikko</div><div class="val">Nikko World Heritage Pass (2 nov)</div></div>
+          <div class="box"><div class="lbl">Alpes</div><div class="val">Nohi Bus Takayama → Shirakawa-go → Kanazawa (6 nov)</div></div>
+          <div class="box"><div class="lbl">JR West</div><div class="val">JR West All Area Pass 7 días (11–17 nov)</div></div>
+        </div>
+        <div class="callout">
+          <h3>Takkyūbin (envío de maletas)</h3>
+          <ul>
+            <li><b>4 nov (noche):</b> Tokio → Kioto (viajas ligero por Alpes).</li>
+            <li><b>13 nov (mañana):</b> Osaka → Hiroshima (Koyasan con mochila).</li>
+          </ul>
+        </div>
+        <div class="note"><b>Claves anti-masas:</b> Kioto antes del pico (8–11 nov), Nikko y Fuji antes de noviembre fuerte, Alpes entre semana.</div>
+      </div>
+      <h2>Índice rápido</h2>
+      <div class="nav" id="nav"></div>
+    </aside>
+    <section>
+      <!-- D0 -->
+      <details class="day" id="d0" open>
+        <summary><div class="sum-left"><div class="badge">27</div><div><div class="sum-title">Llegada a Tokio</div><div class="sum-meta">Lunes · 27 oct</div></div></div><div class="sum-right"><span class="tag good">🛏️ Tokio</span></div></summary>
+        <div class="day-body"><table><tbody><tr><td class="mono">Tarde</td><td>Llegada, traslado, check-in y descanso</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+      </details>
+
+      <!-- TOKIO -->
+      <details class="day" id="d1"><summary><div class="sum-left"><div class="badge">28</div><div><div class="sum-title">Tokio — Shinjuku</div><div class="sum-meta">Martes · 28 oct</div></div></div><div class="sum-right"><span class="tag good">🛏️ Tokio</span><span class="tag">🎫 Subway Pass</span></div></summary>
+        <div class="day-body"><table><tbody>
+          <tr><td class="mono">Mañana</td><td><b>Shinjuku Gyoen</b></td><td>09:00–16:00</td><td>🎟️ Entrar</td><td>~500 ¥</td></tr>
+          <tr><td class="mono">Tarde</td><td><b>Mirador Ayuntamiento</b></td><td>09:30–22:00</td><td>Gratis</td><td>0 ¥</td></tr>
+          <tr><td class="mono">Noche</td><td><b>Omoide Yokocho</b> · <b>Kabukicho</b> · <b>Golden Gai</b></td><td>Zona abierta</td><td>👀</td><td>—</td></tr>
+        </tbody></table></div>
+      </details>
+
+      <details class="day" id="d2"><summary><div class="sum-left"><div class="badge">29</div><div><div class="sum-title">Tokio — Meiji · Harajuku · Shibuya</div><div class="sum-meta">Miércoles · 29 oct</div></div></div><div class="sum-right"><span class="tag good">🛏️ Tokio</span><span class="tag">🎫 Subway Pass</span></div></summary>
+        <div class="day-body"><table><tbody>
+          <tr><td class="mono">Mañana</td><td><b>Meiji Jingu</b> · <b>Takeshita-dori</b></td><td>05:40–16:30</td><td>Gratis</td><td>0 ¥</td></tr>
+          <tr><td class="mono">Tarde</td><td><b>Compras Shibuya</b> · <b>Shibuya Crossing</b></td><td>Abierto</td><td>👀</td><td>—</td></tr>
+          <tr><td class="mono">Atardecer</td><td><b>Shibuya Sky</b></td><td>10:00–22:30</td><td>🎟️</td><td>~2.200 ¥</td></tr>
+        </tbody></table></div>
+      </details>
+
+      <details class="day" id="d3"><summary><div class="sum-left"><div class="badge">30</div><div><div class="sum-title">Tokio — Asakusa · Sumida</div><div class="sum-meta">Jueves · 30 oct</div></div></div><div class="sum-right"><span class="tag good">🛏️ Tokio</span><span class="tag">🎫 Subway Pass</span></div></summary>
+        <div class="day-body"><table><tbody>
+          <tr><td class="mono">Mañana</td><td><b>Senso-ji</b> · Nakamise</td><td>06:00–17:00</td><td>Gratis</td><td>0 ¥</td></tr>
+          <tr><td class="mono">Mediodía</td><td><b>Paseo río Sumida</b></td><td>Abierto</td><td>👀</td><td>—</td></tr>
+          <tr><td class="mono">Tarde</td><td><b>Tokyo Skytree</b> (exterior) · café</td><td>Abierto</td><td>👀</td><td>—</td></tr>
+        </tbody></table></div>
+      </details>
+
+      <details class="day" id="d4"><summary><div class="sum-left"><div class="badge">31</div><div><div class="sum-title">Tokio — Ueno · Akihabara</div><div class="sum-meta">Viernes · 31 oct</div></div></div><div class="sum-right"><span class="tag good">🛏️ Tokio</span><span class="tag">💳 IC + JR</span></div></summary>
+        <div class="day-body"><table><tbody>
+          <tr><td class="mono">Mañana</td><td><b>Parque Ueno</b> · <b>Ameyoko</b></td><td>Abierto</td><td>👀</td><td>—</td></tr>
+          <tr><td class="mono">Tarde</td><td><b>Akihabara</b></td><td>11:00–20:00</td><td>👀</td><td>—</td></tr>
+        </tbody></table></div>
+      </details>
+
+      <details class="day" id="d5"><summary><div class="sum-left"><div class="badge">1</div><div><div class="sum-title">Tokio — Odaiba</div><div class="sum-meta">Sábado · 1 nov</div></div></div><div class="sum-right"><span class="tag good">🛏️ Tokio</span><span class="tag">💳 IC</span></div></summary>
+        <div class="day-body"><table><tbody>
+          <tr><td class="mono">Mañana</td><td><b>teamLab Planets</b></td><td>09:00–22:00</td><td>🎟️</td><td>~3.800 ¥</td></tr>
+          <tr><td class="mono">Tarde</td><td><b>Odaiba</b> · <b>Torre de Tokio</b></td><td>Abierto</td><td>👀/🎟️</td><td>~1.200 ¥</td></tr>
+        </tbody></table></div>
+      </details>
+
+      <!-- EXCURSIONES -->
+      <details class="day" id="d6"><summary><div class="sum-left"><div class="badge">2</div><div><div class="sum-title">Nikko (excursión)</div><div class="sum-meta">Domingo · 2 nov</div></div></div><div class="sum-right"><span class="tag good">🛏️ Tokio</span><span class="tag">🎫 Nikko Pass</span></div></summary>
+        <div class="day-body"><table><tbody>
+          <tr><td class="mono">Mañana</td><td><b>Shinkyo</b> · <b>Toshogu</b></td><td>08:00–16:00</td><td>🎟️</td><td>~1.300 ¥</td></tr>
+          <tr><td class="mono">Tarde</td><td><b>Cascada Kegon</b> · <b>Lago Chuzenji</b></td><td>09:00–16:30</td><td>🎟️/👀</td><td>~570 ¥</td></tr>
+        </tbody></table></div>
+      </details>
+
+      <details class="day" id="d7"><summary><div class="sum-left"><div class="badge">3</div><div><div class="sum-title">Tokio relajado (festivo)</div><div class="sum-meta">Lunes · 3 nov · Culture Day</div></div></div><div class="sum-right"><span class="tag good">🛏️ Tokio</span></div></summary>
+        <div class="day-body"><div class="note">Día colchón para absorber el festivo nacional. Barrios tranquilos, museos o descanso.</div></div>
+      </details>
+
+      <details class="day" id="d8"><summary><div class="sum-left"><div class="badge">4</div><div><div class="sum-title">Kawaguchiko (Fuji)</div><div class="sum-meta">Martes · 4 nov</div></div></div><div class="sum-right"><span class="tag good">🛏️ Tokio</span><span class="tag warn">⏱️ Traslado largo</span></div></summary>
+        <div class="day-body"><table><tbody>
+          <tr><td class="mono">Mañana</td><td><b>Chureito</b> · <b>Lago Kawaguchi</b></td><td>09:00–16:00</td><td>👀</td><td>0 ¥</td></tr>
+          <tr><td class="mono">Tarde</td><td><b>Ropeway</b> (opcional) · <b>Onsen</b></td><td>09:00–16:30</td><td>🎟️</td><td>~900–2.000 ¥</td></tr>
+        </tbody></table>
+        <div class="note">📦 Noche: Takkyūbin Tokio → Kioto.</div>
+      </details>
+
+      <!-- ALPES -->
+      <details class="day" id="d9"><summary><div class="sum-left"><div class="badge">5</div><div><div class="sum-title">Tokio → Takayama</div><div class="sum-meta">Miércoles · 5 nov</div></div></div><div class="sum-right"><span class="tag good">🛏️ Takayama</span></div></summary>
+        <div class="day-body"><div class="note">Traslado largo (4,5–5 h). Tarde en casco histórico.</div></div>
+      </details>
+
+      <details class="day" id="d10"><summary><div class="sum-left"><div class="badge">6</div><div><div class="sum-title">Takayama → Shirakawa-go → Kanazawa</div><div class="sum-meta">Jueves · 6 nov</div></div></div><div class="sum-right"><span class="tag good">🛏️ Kanazawa</span><span class="tag">🚌 Nohi Bus</span></div></summary>
+        <div class="day-body"><table><tbody>
+          <tr><td class="mono">Mañana</td><td><b>Shirakawa-go</b> (2,5–3 h)</td><td>09:00–17:00</td><td>👀</td><td>0 ¥</td></tr>
+        </tbody></table></div>
+      </details>
+
+      <details class="day" id="d11"><summary><div class="sum-left"><div class="badge">7</div><div><div class="sum-title">Kanazawa → Kioto</div><div class="sum-meta">Viernes · 7 nov</div></div></div><div class="sum-right"><span class="tag good">🛏️ Kioto</span></div></summary>
+        <div class="day-body"><table><tbody>
+          <tr><td class="mono">Mañana</td><td><b>Kenroku-en</b> · barrios históricos</td><td>08:00–17:00</td><td>🎟️</td><td>~320 ¥</td></tr>
+          <tr><td class="mono">Tarde</td><td>Traslado a Kioto</td><td>—</td><td>—</td><td>—</td></tr>
+        </tbody></table></div>
+      </details>
+
+      <!-- KIOTO -->
+      <details class="day" id="d12"><summary><div class="sum-left"><div class="badge">8</div><div><div class="sum-title">Kioto — Higashiyama</div><div class="sum-meta">Sábado · 8 nov</div></div></div><div class="sum-right"><span class="tag good">🛏️ Kioto</span></div></summary>
+        <div class="day-body"><table><tbody>
+          <tr><td class="mono">Mañana</td><td><b>Kiyomizu-dera</b> · <b>Ninenzaka</b></td><td>06:00–18:00</td><td>🎟️</td><td>~400 ¥</td></tr>
+          <tr><td class="mono">Tarde</td><td><b>Gion</b> · <b>Ponto-cho</b></td><td>Abierto</td><td>👀</td><td>—</td></tr>
+        </tbody></table></div>
+      </details>
+
+      <details class="day" id="d13"><summary><div class="sum-left"><div class="badge">9</div><div><div class="sum-title">Kioto — Tofuku-ji (momiji)</div><div class="sum-meta">Domingo · 9 nov · temprano</div></div></div><div class="sum-right"><span class="tag good">🛏️ Kioto</span><span class="tag warn">🍁 Multitudes</span></div></summary>
+        <div class="day-body"><table><tbody>
+          <tr><td class="mono">08:30</td><td><b>Tofuku-ji</b></td><td>09:00–16:00</td><td>🎟️</td><td>~400 ¥</td></tr>
+        </tbody></table><div class="note">Ir a primera hora reduce colas de forma significativa.</div></div>
+      </details>
+
+      <details class="day" id="d14"><summary><div class="sum-left"><div class="badge">10</div><div><div class="sum-title">Kioto — Eikando · Nanzen-ji · Ginkaku-ji</div><div class="sum-meta">Lunes · 10 nov</div></div></div><div class="sum-right"><span class="tag good">🛏️ Kioto</span></div></summary>
+        <div class="day-body"><table><tbody>
+          <tr><td class="mono">Mañana</td><td><b>Eikando</b></td><td>09:00–17:00</td><td>🎟️</td><td>~600 ¥</td></tr>
+          <tr><td class="mono">Mediodía</td><td><b>Nanzen-ji</b></td><td>08:40–17:00</td><td>👀</td><td>0 ¥</td></tr>
+          <tr><td class="mono">Tarde</td><td><b>Ginkaku-ji</b></td><td>09:00–17:00</td><td>🎟️</td><td>~500 ¥</td></tr>
+        </tbody></table></div>
+      </details>
+
+      <details class="day" id="d15"><summary><div class="sum-left"><div class="badge">11</div><div><div class="sum-title">Kioto — Arashiyama</div><div class="sum-meta">Martes · 11 nov</div></div></div><div class="sum-right"><span class="tag good">🛏️ Kioto</span><span class="tag good">🧘 Tarde libre</span></div></summary>
+        <div class="day-body"><table><tbody>
+          <tr><td class="mono">Mañana</td><td><b>Bosque de bambú</b> · <b>Okochi Sanso</b></td><td>09:00–17:00</td><td>🎟️</td><td>~1.000 ¥</td></tr>
+        </tbody></table></div>
+      </details>
+
+      <!-- OSAKA / OESTE -->
+      <details class="day" id="d16"><summary><div class="sum-left"><div class="badge">12</div><div><div class="sum-title">Kioto → Osaka</div><div class="sum-meta">Miércoles · 12 nov</div></div></div><div class="sum-right"><span class="tag good">🛏️ Osaka</span></div></summary>
+        <div class="day-body"><div class="note">Umeda Sky · Castillo de Osaka · Shinsekai.</div></div>
+      </details>
+
+      <details class="day" id="d17"><summary><div class="sum-left"><div class="badge">13</div><div><div class="sum-title">Koyasan</div><div class="sum-meta">Jueves · 13 nov</div></div></div><div class="sum-right"><span class="tag good">🛏️ Koyasan</span></div></summary>
+        <div class="day-body"><div class="note">Oku-no-in · shukubo · frío nocturno.</div></div>
+      </details>
+
+      <details class="day" id="d18"><summary><div class="sum-left"><div class="badge">14</div><div><div class="sum-title">Koyasan → Osaka</div><div class="sum-meta">Viernes · 14 nov</div></div></div><div class="sum-right"><span class="tag good">🛏️ Osaka</span></div></summary>
+        <div class="day-body"><div class="note">Acuario Kaiyukan · Dotonbori.</div></div>
+      </details>
+
+      <details class="day" id="d19"><summary><div class="sum-left"><div class="badge">15</div><div><div class="sum-title">Nara (excursión)</div><div class="sum-meta">Sábado · 15 nov</div></div></div><div class="sum-right"><span class="tag good">🛏️ Osaka</span></div></summary>
+        <div class="day-body"><div class="note">Jardines · Todai-ji · Kasuga Taisha.</div></div>
+      </details>
+
+      <details class="day" id="d20"><summary><div class="sum-left"><div class="badge">16</div><div><div class="sum-title">Osaka → Himeji → Hiroshima</div><div class="sum-meta">Domingo · 16 nov</div></div></div><div class="sum-right"><span class="tag good">🛏️ Hiroshima</span></div></summary>
+        <div class="day-body"><div class="note">Castillo de Himeji · Parque y Museo de la Paz.</div></div>
+      </details>
+
+      <details class="day" id="d21"><summary><div class="sum-left"><div class="badge">17</div><div><div class="sum-title">Miyajima · Regreso</div><div class="sum-meta">Lunes · 17 nov</div></div></div><div class="sum-right"><span class="tag">✈️ Regreso</span></div></summary>
+        <div class="day-body"><div class="note">Itsukushima · Daisho-in · Torii flotante.</div></div>
+      </details>
+    </section>
+  </div>
+</main>
+<footer class="wrap">Itinerario optimizado por fechas reales y patrones de afluencia (otoño).</footer>
+<script>
+  const days=[...document.querySelectorAll('details.day')];
+  const nav=document.getElementById('nav');
+  const groups={"Tokio":['d1','d2','d3','d4','d5','d6','d7','d8'],"Alpes":['d9','d10','d11'],"Kioto":['d12','d13','d14','d15'],"Osaka":['d16','d17','d18','d19'],"Hiroshima":['d20','d21']};
+  Object.entries(groups).forEach(([g,ids])=>{const wrap=document.createElement('div');wrap.className='group';wrap.innerHTML=`<div class="gttl">${g}</div>`;ids.forEach(id=>{const d=document.getElementById(id);if(!d)return;const a=document.createElement('a');a.href='#'+id;a.textContent=d.querySelector('.sum-title').textContent;wrap.appendChild(a)});nav.appendChild(wrap)});
+  document.getElementById('expandAll').onclick=()=>days.forEach(d=>d.open=true);
+  document.getElementById('collapseAll').onclick=()=>days.forEach(d=>d.open=false);
+</script>
+</body>
+</html>
