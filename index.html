@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Itinerario Japón — 27 oct · 17 nov (anti-masificaciones)</title>
+  <title>Itinerario Japón — 27 oct · 17 nov (anti-masificaciones + noches previas)</title>
   <style>
     :root{
       --bg:#0b0f14;--card:#111826;--muted:#93a4b8;--text:#e8eef7;--accent:#6ee7ff;--accent2:#a78bfa;
@@ -18,7 +18,7 @@
     a.maplink{color:var(--accent);text-decoration:none;border-bottom:1px dashed rgba(110,231,255,.35)}
     a.maplink:hover{border-bottom-color:rgba(110,231,255,.7)}
     header{padding:26px 18px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,15,20,.82);backdrop-filter:blur(10px);z-index:10}
-    .wrap{max-width:1100px;margin:0 auto}
+    .wrap{max-width:1120px;margin:0 auto}
     .title{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
     h1{font-size:20px;margin:0 0 6px}
     .sub{color:var(--muted);font-size:13px;margin:0}
@@ -28,7 +28,7 @@
     .btn{border:1px solid var(--line);background:rgba(255,255,255,.06);padding:8px 10px;border-radius:10px;color:var(--text);cursor:pointer;font-size:13px}
     .btn:hover{background:rgba(255,255,255,.10)}
     main{padding:18px}
-    .grid{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+    .grid{display:grid;grid-template-columns:360px 1fr;gap:16px;align-items:start}
     @media (max-width:980px){.grid{grid-template-columns:1fr}}
     .card{background:rgba(17,24,38,.88);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}
     .card h2{font-size:14px;margin:0;padding:14px 14px 10px;border-bottom:1px solid var(--line)}
@@ -68,23 +68,36 @@
     .callout ul{margin:0;padding-left:18px;color:var(--muted)}
     .callout li{margin:6px 0}
     footer{padding:18px;color:var(--muted);border-top:1px solid var(--line)}
-    @media print{header,.nav,.toolbar{display:none!important}body{background:#fff;color:#111}details.day{break-inside:avoid;background:#fff;border-color:#ddd}.card{box-shadow:none;border-color:#ddd}table{border-color:#ddd}th,td{border-color:#eee}.tag{border-color:#ddd;background:#f7f7f7;color:#111}.note,.callout{border-color:#ddd;background:#fafafa}}
+    @media print{
+      header,.nav,.toolbar{display:none!important}
+      body{background:#fff;color:#111}
+      details.day{break-inside:avoid;background:#fff;border-color:#ddd}
+      .card{box-shadow:none;border-color:#ddd}
+      table{border-color:#ddd}
+      th,td{border-color:#eee}
+      .tag{border-color:#ddd;background:#f7f7f7;color:#111}
+      .note,.callout{border-color:#ddd;background:#fafafa}
+      a{color:#111;text-decoration:none}
+    }
   </style>
 </head>
+
 <body>
 <header>
   <div class="wrap">
     <div class="title">
       <div>
-        <h1>Itinerario Japón — 27 de octubre · 17 de noviembre</h1>
-        <p class="sub">Reordenado para minimizar masificaciones (momiji), con horarios, precios, pases y logística.</p>
+        <h1>Itinerario Japón — 27 oct · 17 nov</h1>
+        <p class="sub">Optimizado para reducir masificaciones (momiji) + <b>noches previas</b> en Nikko, Kawaguchiko y Miyajima.</p>
       </div>
       <div class="toolbar">
-        <span class="pill"><b>Tokio</b> 27 oct–4 nov</span>
-        <span class="pill"><b>Alpes</b> 5–7 nov</span>
-        <span class="pill"><b>Kioto</b> 7–11 nov</span>
+        <span class="pill"><b>Tokio</b> 27 oct–1 nov</span>
+        <span class="pill"><b>Nikko</b> 2–3 nov</span>
+        <span class="pill"><b>Fuji</b> 4–5 nov</span>
+        <span class="pill"><b>Alpes</b> 6–8 nov</span>
+        <span class="pill"><b>Kioto</b> 9–11 nov</span>
         <span class="pill"><b>Osaka</b> 12–15 nov</span>
-        <span class="pill"><b>Hiroshima</b> 16–17 nov</span>
+        <span class="pill"><b>Oeste</b> 16–17 nov</span>
         <button class="btn" id="expandAll">Expandir todo</button>
         <button class="btn" id="collapseAll">Contraer todo</button>
         <button class="btn" onclick="window.print()">Imprimir / PDF</button>
@@ -92,176 +105,804 @@
     </div>
   </div>
 </header>
+
 <main class="wrap">
   <div class="grid">
     <aside class="card">
-      <h2>Resumen operativo (actualizado)</h2>
+      <h2>Resumen operativo</h2>
       <div class="content">
         <div class="kpi">
-          <div class="box"><div class="lbl">Tokio</div><div class="val">Tokyo Subway Pass 72h × <b>1</b> (28–30 oct) + IC + JR Yamanote</div></div>
-          <div class="box"><div class="lbl">Nikko</div><div class="val">Nikko World Heritage Pass (2 nov)</div></div>
-          <div class="box"><div class="lbl">Alpes</div><div class="val">Nohi Bus Takayama → Shirakawa-go → Kanazawa (6 nov)</div></div>
-          <div class="box"><div class="lbl">JR West</div><div class="val">JR West All Area Pass 7 días (11–17 nov)</div></div>
+          <div class="box">
+            <div class="lbl">Tokio</div>
+            <div class="val">Tokyo Subway Pass 72h × <b>1</b> (28–30 oct) + IC + JR Yamanote puntual</div>
+          </div>
+          <div class="box">
+            <div class="lbl">Nikko</div>
+            <div class="val">Nikko World Heritage Pass <b>2 días</b> (2–3 nov)</div>
+          </div>
+          <div class="box">
+            <div class="lbl">Alpes</div>
+            <div class="val">Nohi Bus: Takayama → Shirakawa-go → Kanazawa (7 nov)</div>
+          </div>
+          <div class="box">
+            <div class="lbl">JR West</div>
+            <div class="val">JR West All Area Pass <b>7 días</b> (11–17 nov)</div>
+          </div>
         </div>
+
         <div class="callout">
-          <h3>Takkyūbin (envío de maletas)</h3>
+          <h3>Takkyūbin (envío de maletas) — recomendado</h3>
           <ul>
-            <li><b>4 nov (noche):</b> Tokio → Kioto (viajas ligero por Alpes).</li>
+            <li><b>2 nov (mañana, antes de salir a Nikko):</b> Tokio → Kioto (viajas ligero por Nikko + Fuji + Alpes).</li>
             <li><b>13 nov (mañana):</b> Osaka → Hiroshima (Koyasan con mochila).</li>
+            <li>Entrega típica: <b>24 h</b> (a veces 48 h). Coste habitual: <b>2.000–2.800 ¥</b> por maleta.</li>
           </ul>
         </div>
-        <div class="note"><b>Claves anti-masas:</b> Kioto antes del pico (8–11 nov), Nikko y Fuji antes de noviembre fuerte, Alpes entre semana.</div>
+
+        <div class="note">
+          <b>Notas:</b> horarios/precios aproximados (noviembre) y pueden cambiar por temporada o eventos. En momiji, <b>madrugar</b> mejora mucho la experiencia.
+        </div>
       </div>
-      <h2>Índice rápido</h2>
+
+      <h2>Índice</h2>
       <div class="nav" id="nav"></div>
     </aside>
+
     <section>
+
       <!-- D0 -->
       <details class="day" id="d0" open>
-        <summary><div class="sum-left"><div class="badge">27</div><div><div class="sum-title">Llegada a Tokio</div><div class="sum-meta">Lunes · 27 oct</div></div></div><div class="sum-right"><span class="tag good">🛏️ Tokio</span></div></summary>
-        <div class="day-body"><table><tbody><tr><td class="mono">Tarde</td><td>Llegada, traslado, check-in y descanso</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+        <summary>
+          <div class="sum-left">
+            <div class="badge">27</div>
+            <div>
+              <div class="sum-title">Llegada a Tokio</div>
+              <div class="sum-meta">Lun · 27 oct · traslado + check-in + descanso</div>
+            </div>
+          </div>
+          <div class="sum-right">
+            <span class="tag good">🛏️ Tokio</span>
+            <span class="tag">🚆 Billete/IC</span>
+          </div>
+        </summary>
+        <div class="day-body">
+          <table>
+            <thead>
+              <tr>
+                <th class="mono">Bloque</th><th>Actividad</th><th>Apertura (nov.)</th><th>Entrar / fuera</th><th class="mono">Precio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">Tarde</td>
+                <td>Llegada, traslado aeropuerto → alojamiento, check-in, descanso</td>
+                <td>—</td><td>—</td><td class="mono">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </details>
 
       <!-- TOKIO -->
-      <details class="day" id="d1"><summary><div class="sum-left"><div class="badge">28</div><div><div class="sum-title">Tokio — Shinjuku</div><div class="sum-meta">Martes · 28 oct</div></div></div><div class="sum-right"><span class="tag good">🛏️ Tokio</span><span class="tag">🎫 Subway Pass</span></div></summary>
-        <div class="day-body"><table><tbody>
-          <tr><td class="mono">Mañana</td><td><b>Shinjuku Gyoen</b></td><td>09:00–16:00</td><td>🎟️ Entrar</td><td>~500 ¥</td></tr>
-          <tr><td class="mono">Tarde</td><td><b>Mirador Ayuntamiento</b></td><td>09:30–22:00</td><td>Gratis</td><td>0 ¥</td></tr>
-          <tr><td class="mono">Noche</td><td><b>Omoide Yokocho</b> · <b>Kabukicho</b> · <b>Golden Gai</b></td><td>Zona abierta</td><td>👀</td><td>—</td></tr>
-        </tbody></table></div>
+      <details class="day" id="d1">
+        <summary>
+          <div class="sum-left">
+            <div class="badge">28</div>
+            <div>
+              <div class="sum-title">Tokio — Shinjuku</div>
+              <div class="sum-meta">Mar · 28 oct · jardín + mirador + noche urbana</div>
+            </div>
+          </div>
+          <div class="sum-right">
+            <span class="tag good">🛏️ Tokio</span>
+            <span class="tag">🎫 Subway Pass</span>
+          </div>
+        </summary>
+        <div class="day-body">
+          <table>
+            <thead>
+              <tr>
+                <th class="mono">Hora sugerida</th><th>Actividad</th><th>Apertura (nov.)</th><th>Entrar / fuera</th><th class="mono">Precio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">09:00–11:30</td><td><b>Shinjuku Gyoen</b> (⏱️ 2–2,5 h)</td><td class="mono">09:00–16:00</td><td>🎟️ Entrar</td><td class="mono">~500 ¥</td></tr>
+              <tr><td class="mono">15:30–17:00</td><td><b>Mirador Ayuntamiento de Tokio</b> (⏱️ 1–1,5 h)</td><td class="mono">09:30–22:00</td><td>🎟️ Entrar</td><td class="mono">0 ¥</td></tr>
+              <tr><td class="mono">18:30–22:30</td><td><b>Omoide Yokocho</b> → <b>Kabukicho</b> → <b>Golden Gai</b></td><td class="mono">Zona abierta</td><td>👀 / consumo</td><td class="mono">—</td></tr>
+            </tbody>
+          </table>
+          <div class="two-col">
+            <div class="note"><b>Traslados del día:</b> 30–45 min.</div>
+            <div class="note"><b>Transporte:</b> Subway Pass + IC si usas JR.</div>
+          </div>
+        </div>
       </details>
 
-      <details class="day" id="d2"><summary><div class="sum-left"><div class="badge">29</div><div><div class="sum-title">Tokio — Meiji · Harajuku · Shibuya</div><div class="sum-meta">Miércoles · 29 oct</div></div></div><div class="sum-right"><span class="tag good">🛏️ Tokio</span><span class="tag">🎫 Subway Pass</span></div></summary>
-        <div class="day-body"><table><tbody>
-          <tr><td class="mono">Mañana</td><td><b>Meiji Jingu</b> · <b>Takeshita-dori</b></td><td>05:40–16:30</td><td>Gratis</td><td>0 ¥</td></tr>
-          <tr><td class="mono">Tarde</td><td><b>Compras Shibuya</b> · <b>Shibuya Crossing</b></td><td>Abierto</td><td>👀</td><td>—</td></tr>
-          <tr><td class="mono">Atardecer</td><td><b>Shibuya Sky</b></td><td>10:00–22:30</td><td>🎟️</td><td>~2.200 ¥</td></tr>
-        </tbody></table></div>
+      <details class="day" id="d2">
+        <summary>
+          <div class="sum-left">
+            <div class="badge">29</div>
+            <div>
+              <div class="sum-title">Tokio — Meiji · Harajuku · Shibuya</div>
+              <div class="sum-meta">Mié · 29 oct · santuario + calle comercial + mirador</div>
+            </div>
+          </div>
+          <div class="sum-right">
+            <span class="tag good">🛏️ Tokio</span>
+            <span class="tag">🎫 Subway Pass</span>
+          </div>
+        </summary>
+        <div class="day-body">
+          <table>
+            <thead>
+              <tr><th class="mono">Hora sugerida</th><th>Actividad</th><th>Apertura (nov.)</th><th>Entrar / fuera</th><th class="mono">Precio</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">08:30–10:00</td><td><b>Meiji Jingu</b> (⏱️ 1,5 h)</td><td class="mono">05:40–16:30</td><td>🎟️ Entrar</td><td class="mono">0 ¥</td></tr>
+              <tr><td class="mono">10:30–12:00</td><td><b>Takeshita-dori</b> (⏱️ 1–1,25 h)</td><td class="mono">Tiendas 10:00–20:00</td><td>👀 Fuera</td><td class="mono">0 ¥</td></tr>
+              <tr><td class="mono">13:30–16:00</td><td><b>Compras en Shibuya</b> + cafés (⏱️ 2–3 h)</td><td class="mono">Tiendas 10:00–21:00</td><td>👀 Fuera</td><td class="mono">—</td></tr>
+              <tr><td class="mono">16:00–16:30</td><td><b>Shibuya Crossing</b></td><td class="mono">Abierto</td><td>👀 Fuera</td><td class="mono">0 ¥</td></tr>
+              <tr><td class="mono">Atardecer</td><td><b>Shibuya Sky</b> (⏱️ 1,5 h)</td><td class="mono">10:00–22:30</td><td>🎟️ Entrar</td><td class="mono">~2.200 ¥</td></tr>
+            </tbody>
+          </table>
+          <div class="note"><b>Nota:</b> JR Yamanote no está incluida en Subway Pass (usa IC si te conviene).</div>
+        </div>
       </details>
 
-      <details class="day" id="d3"><summary><div class="sum-left"><div class="badge">30</div><div><div class="sum-title">Tokio — Asakusa · Sumida</div><div class="sum-meta">Jueves · 30 oct</div></div></div><div class="sum-right"><span class="tag good">🛏️ Tokio</span><span class="tag">🎫 Subway Pass</span></div></summary>
-        <div class="day-body"><table><tbody>
-          <tr><td class="mono">Mañana</td><td><b>Senso-ji</b> · Nakamise</td><td>06:00–17:00</td><td>Gratis</td><td>0 ¥</td></tr>
-          <tr><td class="mono">Mediodía</td><td><b>Paseo río Sumida</b></td><td>Abierto</td><td>👀</td><td>—</td></tr>
-          <tr><td class="mono">Tarde</td><td><b>Tokyo Skytree</b> (exterior) · café</td><td>Abierto</td><td>👀</td><td>—</td></tr>
-        </tbody></table></div>
+      <details class="day" id="d3">
+        <summary>
+          <div class="sum-left">
+            <div class="badge">30</div>
+            <div>
+              <div class="sum-title">Tokio — Asakusa · Sumida</div>
+              <div class="sum-meta">Jue · 30 oct · templo + paseo ribera</div>
+            </div>
+          </div>
+          <div class="sum-right">
+            <span class="tag good">🛏️ Tokio</span>
+            <span class="tag">🎫 Subway Pass</span>
+          </div>
+        </summary>
+        <div class="day-body">
+          <table>
+            <thead>
+              <tr><th class="mono">Hora sugerida</th><th>Actividad</th><th>Apertura (nov.)</th><th>Entrar / fuera</th><th class="mono">Precio</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">08:30–11:00</td><td><b>Senso-ji</b> + Nakamise (⏱️ 2–2,5 h)</td><td class="mono">06:00–17:00</td><td>🎟️ Entrar</td><td class="mono">0 ¥</td></tr>
+              <tr><td class="mono">11:30–12:30</td><td><b>Paseo río Sumida</b> (⏱️ 1 h)</td><td class="mono">Abierto</td><td>👀 Fuera</td><td class="mono">0 ¥</td></tr>
+              <tr><td class="mono">Tarde</td><td><b>Tokyo Skytree</b> (exterior) + café tradicional</td><td class="mono">Exterior abierto</td><td>👀 Fuera</td><td class="mono">—</td></tr>
+            </tbody>
+          </table>
+          <div class="note"><b>Sugerencia:</b> no entrar al Skytree si ya haces Shibuya Sky + Ayuntamiento.</div>
+        </div>
       </details>
 
-      <details class="day" id="d4"><summary><div class="sum-left"><div class="badge">31</div><div><div class="sum-title">Tokio — Ueno · Akihabara</div><div class="sum-meta">Viernes · 31 oct</div></div></div><div class="sum-right"><span class="tag good">🛏️ Tokio</span><span class="tag">💳 IC + JR</span></div></summary>
-        <div class="day-body"><table><tbody>
-          <tr><td class="mono">Mañana</td><td><b>Parque Ueno</b> · <b>Ameyoko</b></td><td>Abierto</td><td>👀</td><td>—</td></tr>
-          <tr><td class="mono">Tarde</td><td><b>Akihabara</b></td><td>11:00–20:00</td><td>👀</td><td>—</td></tr>
-        </tbody></table></div>
+      <details class="day" id="d4">
+        <summary>
+          <div class="sum-left">
+            <div class="badge">31</div>
+            <div>
+              <div class="sum-title">Tokio — Ueno · Akihabara</div>
+              <div class="sum-meta">Vie · 31 oct · mercado + compras/arcades</div>
+            </div>
+          </div>
+          <div class="sum-right">
+            <span class="tag good">🛏️ Tokio</span>
+            <span class="tag">💳 IC + JR</span>
+          </div>
+        </summary>
+        <div class="day-body">
+          <table>
+            <thead><tr><th class="mono">Bloque</th><th>Actividad</th><th>Apertura (nov.)</th><th>Entrar / fuera</th><th class="mono">Precio</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">Mañana</td><td><b>Parque Ueno</b> (⏱️ 1–1,5 h) + <b>Ameyoko</b> (⏱️ 1–1,5 h)</td><td class="mono">Abierto / 10:00–19:00</td><td>👀 Fuera</td><td class="mono">0 ¥</td></tr>
+              <tr><td class="mono">Tarde</td><td><b>Akihabara</b> (⏱️ 3–4 h) — tiendas, arcades, cafés temáticos</td><td class="mono">Tiendas 11:00–20:00</td><td>👀 Fuera</td><td class="mono">—</td></tr>
+            </tbody>
+          </table>
+        </div>
       </details>
 
-      <details class="day" id="d5"><summary><div class="sum-left"><div class="badge">1</div><div><div class="sum-title">Tokio — Odaiba</div><div class="sum-meta">Sábado · 1 nov</div></div></div><div class="sum-right"><span class="tag good">🛏️ Tokio</span><span class="tag">💳 IC</span></div></summary>
-        <div class="day-body"><table><tbody>
-          <tr><td class="mono">Mañana</td><td><b>teamLab Planets</b></td><td>09:00–22:00</td><td>🎟️</td><td>~3.800 ¥</td></tr>
-          <tr><td class="mono">Tarde</td><td><b>Odaiba</b> · <b>Torre de Tokio</b></td><td>Abierto</td><td>👀/🎟️</td><td>~1.200 ¥</td></tr>
-        </tbody></table></div>
+      <details class="day" id="d5">
+        <summary>
+          <div class="sum-left">
+            <div class="badge">1</div>
+            <div>
+              <div class="sum-title">Tokio — Odaiba</div>
+              <div class="sum-meta">Sáb · 1 nov · teamLab + Odaiba + Torre de Tokio</div>
+            </div>
+          </div>
+          <div class="sum-right">
+            <span class="tag good">🛏️ Tokio</span>
+            <span class="tag">💳 IC</span>
+          </div>
+        </summary>
+        <div class="day-body">
+          <table>
+            <thead><tr><th class="mono">Hora sugerida</th><th>Actividad</th><th>Apertura (nov.)</th><th>Entrar / fuera</th><th class="mono">Precio</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">09:30–11:30</td><td><b>teamLab Planets</b> (⏱️ 2 h)</td><td class="mono">09:00–22:00</td><td>🎟️ Entrar</td><td class="mono">~3.800 ¥</td></tr>
+              <tr><td class="mono">12:00–14:00</td><td><b>Explorar Odaiba</b> + comida</td><td class="mono">Abierto / centros 10:00–21:00</td><td>👀 Fuera</td><td class="mono">—</td></tr>
+              <tr><td class="mono">16:30–18:00</td><td><b>Torre de Tokio</b> (⏱️ 1,5 h)</td><td class="mono">09:00–23:00</td><td>🎟️ Entrar</td><td class="mono">~1.200 ¥</td></tr>
+            </tbody>
+          </table>
+        </div>
       </details>
 
-      <!-- EXCURSIONES -->
-      <details class="day" id="d6"><summary><div class="sum-left"><div class="badge">2</div><div><div class="sum-title">Nikko (excursión)</div><div class="sum-meta">Domingo · 2 nov</div></div></div><div class="sum-right"><span class="tag good">🛏️ Tokio</span><span class="tag">🎫 Nikko Pass</span></div></summary>
-        <div class="day-body"><table><tbody>
-          <tr><td class="mono">Mañana</td><td><b>Shinkyo</b> · <b>Toshogu</b></td><td>08:00–16:00</td><td>🎟️</td><td>~1.300 ¥</td></tr>
-          <tr><td class="mono">Tarde</td><td><b>Cascada Kegon</b> · <b>Lago Chuzenji</b></td><td>09:00–16:30</td><td>🎟️/👀</td><td>~570 ¥</td></tr>
-        </tbody></table></div>
+      <!-- EXCELENTE IDEA: dormir en Nikko la noche previa -->
+      <details class="day" id="d6">
+        <summary>
+          <div class="sum-left">
+            <div class="badge">2</div>
+            <div>
+              <div class="sum-title">Tokio (tranquilo) → Nikko (último tren)</div>
+              <div class="sum-meta">Dom · 2 nov · día completo en Tokio + noche en Nikko</div>
+            </div>
+          </div>
+          <div class="sum-right">
+            <span class="tag good">🛏️ Nikko</span>
+            <span class="tag">🎫 Nikko Pass (inicio)</span>
+            <span class="tag warn">📦 Takkyūbin</span>
+          </div>
+        </summary>
+        <div class="day-body">
+          <table>
+            <thead><tr><th class="mono">Bloque</th><th>Actividad</th><th>Apertura (nov.)</th><th>Entrar / fuera</th><th class="mono">Precio</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">Mañana</td><td><b>Parque Ueno</b> + <b>Ameyoko</b> (⏱️ 2,5–3 h)</td><td class="mono">Abierto / 10:00–19:00</td><td>👀 Fuera</td><td class="mono">0 ¥</td></tr>
+              <tr><td class="mono">Tarde</td><td><b>Akihabara</b> (⏱️ 2–2,5 h) (opcional: cafés temáticos)</td><td class="mono">11:00–20:00</td><td>👀 Fuera</td><td class="mono">—</td></tr>
+              <tr><td class="mono">Noche</td><td><b>Tokio → Nikko</b> (salida tarde/últimos servicios razonables)</td><td class="mono">—</td><td>—</td><td class="mono">—</td></tr>
+            </tbody>
+          </table>
+          <div class="two-col">
+            <div class="note"><b>Takkyūbin:</b> enviar <b>esta mañana</b> maleta grande Tokio→Kioto. Viajar con mochila (Nikko + Fuji + Alpes).</div>
+            <div class="note"><b>Objetivo:</b> dormir en Nikko para entrar a Toshogu temprano y reducir colas.</div>
+          </div>
+        </div>
       </details>
 
-      <details class="day" id="d7"><summary><div class="sum-left"><div class="badge">3</div><div><div class="sum-title">Tokio relajado (festivo)</div><div class="sum-meta">Lunes · 3 nov · Culture Day</div></div></div><div class="sum-right"><span class="tag good">🛏️ Tokio</span></div></summary>
-        <div class="day-body"><div class="note">Día colchón para absorber el festivo nacional. Barrios tranquilos, museos o descanso.</div></div>
+      <details class="day" id="d7">
+        <summary>
+          <div class="sum-left">
+            <div class="badge">3</div>
+            <div>
+              <div class="sum-title">Nikko (día completo) → Tokio</div>
+              <div class="sum-meta">Lun · 3 nov · Culture Day</div>
+            </div>
+          </div>
+          <div class="sum-right">
+            <span class="tag good">🛏️ Tokio</span>
+            <span class="tag">🎫 Nikko Pass</span>
+            <span class="tag warn">⏱️ Traslados 4–4,5 h</span>
+          </div>
+        </summary>
+        <div class="day-body">
+          <table>
+            <thead><tr><th class="mono">Bloque</th><th>Actividad</th><th>Apertura (nov.)</th><th>Entrar / fuera</th><th class="mono">Precio</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">Mañana</td><td><b>Puente Shinkyo</b> (⏱️ 30 min)</td><td class="mono">08:30–16:00</td><td>👀 Fuera</td><td class="mono">0 ¥</td></tr>
+              <tr><td class="mono">Mañana</td><td><b>Santuario Toshogu</b> (⏱️ 2–2,5 h)</td><td class="mono">08:00–16:00</td><td>🎟️ Entrar</td><td class="mono">~1.300 ¥</td></tr>
+              <tr><td class="mono">Tarde</td><td><b>Cascada Kegon</b> (mirador) + <b>Lago Chuzenji</b> (⏱️ 1,5–2 h)</td><td class="mono">09:00–16:30</td><td>🎟️/👀</td><td class="mono">~570 ¥</td></tr>
+              <tr><td class="mono">Tarde-noche</td><td><b>Regreso a Tokio</b></td><td class="mono">—</td><td>—</td><td class="mono">—</td></tr>
+            </tbody>
+          </table>
+          <div class="note"><b>Nota:</b> si el tráfico a Chuzenji está muy lento, prioriza Toshogu y omite Kegon.</div>
+        </div>
       </details>
 
-      <details class="day" id="d8"><summary><div class="sum-left"><div class="badge">4</div><div><div class="sum-title">Kawaguchiko (Fuji)</div><div class="sum-meta">Martes · 4 nov</div></div></div><div class="sum-right"><span class="tag good">🛏️ Tokio</span><span class="tag warn">⏱️ Traslado largo</span></div></summary>
-        <div class="day-body"><table><tbody>
-          <tr><td class="mono">Mañana</td><td><b>Chureito</b> · <b>Lago Kawaguchi</b></td><td>09:00–16:00</td><td>👀</td><td>0 ¥</td></tr>
-          <tr><td class="mono">Tarde</td><td><b>Ropeway</b> (opcional) · <b>Onsen</b></td><td>09:00–16:30</td><td>🎟️</td><td>~900–2.000 ¥</td></tr>
-        </tbody></table>
-        <div class="note">📦 Noche: Takkyūbin Tokio → Kioto.</div>
+      <!-- EXCELENTE IDEA: dormir en Kawaguchiko la noche previa -->
+      <details class="day" id="d8">
+        <summary>
+          <div class="sum-left">
+            <div class="badge">4</div>
+            <div>
+              <div class="sum-title">Tokio (medio día) → Kawaguchiko (tarde)</div>
+              <div class="sum-meta">Mar · 4 nov · llegada a Fuji con margen para onsen</div>
+            </div>
+          </div>
+          <div class="sum-right">
+            <span class="tag good">🛏️ Kawaguchiko</span>
+            <span class="tag warn">🚆 Billetes</span>
+          </div>
+        </summary>
+        <div class="day-body">
+          <table>
+            <thead><tr><th class="mono">Bloque</th><th>Actividad</th><th>Apertura (nov.)</th><th>Entrar / fuera</th><th class="mono">Precio</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">Mañana</td><td><b>Shinjuku</b> (compras/café) o parque (opcional)</td><td class="mono">Tiendas 10:00–21:00</td><td>👀</td><td class="mono">—</td></tr>
+              <tr><td class="mono">Mediodía</td><td>Comida + preparación (mochila)</td><td class="mono">—</td><td>—</td><td class="mono">—</td></tr>
+              <tr><td class="mono">Tarde</td><td><b>Tokio → Kawaguchiko</b> (bus/tren)</td><td class="mono">—</td><td>—</td><td class="mono">—</td></tr>
+              <tr><td class="mono">Noche</td><td><b>Onsen</b> + cena (ideal ryokan)</td><td class="mono">~14:00–21:00</td><td>🎟️</td><td class="mono">~1.500–2.000 ¥</td></tr>
+            </tbody>
+          </table>
+          <div class="note"><b>Objetivo:</b> estar ya en la zona para aprovechar el <b>amanecer</b> del Fuji.</div>
+        </div>
+      </details>
+
+      <details class="day" id="d9">
+        <summary>
+          <div class="sum-left">
+            <div class="badge">5</div>
+            <div>
+              <div class="sum-title">Kawaguchiko (Fuji) → Tokio</div>
+              <div class="sum-meta">Mié · 5 nov · amanecer + Chureito + lago</div>
+            </div>
+          </div>
+          <div class="sum-right">
+            <span class="tag good">🛏️ Tokio</span>
+            <span class="tag warn">⏱️ Traslados 4–5 h</span>
+          </div>
+        </summary>
+        <div class="day-body">
+          <table>
+            <thead><tr><th class="mono">Bloque</th><th>Actividad</th><th>Apertura (nov.)</th><th>Entrar / fuera</th><th class="mono">Precio</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">Amanecer</td><td><b>Miradores del lago</b> (Fuji si hay visibilidad)</td><td class="mono">Abierto</td><td>👀</td><td class="mono">0 ¥</td></tr>
+              <tr><td class="mono">Mañana</td><td><b>Pagoda Chureito</b> + <b>Arakura Fuji Sengen</b> (⏱️ 1,5 h)</td><td class="mono">09:00–16:00</td><td>👀</td><td class="mono">0 ¥</td></tr>
+              <tr><td class="mono">Mediodía</td><td><b>Lago Kawaguchi</b> (⏱️ 1 h)</td><td class="mono">Abierto</td><td>👀</td><td class="mono">0 ¥</td></tr>
+              <tr><td class="mono">Tarde</td><td><b>Mt. Fuji Panoramic Ropeway</b> (opcional si hay visibilidad) (⏱️ 1 h)</td><td class="mono">09:00–16:30</td><td>🎟️</td><td class="mono">~900 ¥</td></tr>
+              <tr><td class="mono">Tarde-noche</td><td><b>Regreso a Tokio</b></td><td class="mono">—</td><td>—</td><td class="mono">—</td></tr>
+            </tbody>
+          </table>
+          <div class="note"><b>Clima:</b> si está nublado, prioriza Chureito y el paseo; Ropeway suele tener colas.</div>
+        </div>
       </details>
 
       <!-- ALPES -->
-      <details class="day" id="d9"><summary><div class="sum-left"><div class="badge">5</div><div><div class="sum-title">Tokio → Takayama</div><div class="sum-meta">Miércoles · 5 nov</div></div></div><div class="sum-right"><span class="tag good">🛏️ Takayama</span></div></summary>
-        <div class="day-body"><div class="note">Traslado largo (4,5–5 h). Tarde en casco histórico.</div></div>
+      <details class="day" id="d10">
+        <summary>
+          <div class="sum-left">
+            <div class="badge">6</div>
+            <div>
+              <div class="sum-title">Tokio → Takayama</div>
+              <div class="sum-meta">Jue · 6 nov · traslado largo + casco histórico</div>
+            </div>
+          </div>
+          <div class="sum-right">
+            <span class="tag good">🛏️ Takayama</span>
+            <span class="tag">🚆 Billetes</span>
+          </div>
+        </summary>
+        <div class="day-body">
+          <table>
+            <thead><tr><th class="mono">Bloque</th><th>Actividad</th><th>Apertura (nov.)</th><th>Entrar / fuera</th><th class="mono">Precio</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">Mañana</td><td>Traslado Tokio → Takayama (⏱️ 4,5–5 h)</td><td class="mono">—</td><td>—</td><td class="mono">—</td></tr>
+              <tr><td class="mono">Tarde</td><td><b>Casco histórico de Takayama</b> (Sanmachi Suji) (⏱️ 2,5–3 h)</td><td class="mono">Zona abierta</td><td>👀</td><td class="mono">0 ¥</td></tr>
+            </tbody>
+          </table>
+        </div>
       </details>
 
-      <details class="day" id="d10"><summary><div class="sum-left"><div class="badge">6</div><div><div class="sum-title">Takayama → Shirakawa-go → Kanazawa</div><div class="sum-meta">Jueves · 6 nov</div></div></div><div class="sum-right"><span class="tag good">🛏️ Kanazawa</span><span class="tag">🚌 Nohi Bus</span></div></summary>
-        <div class="day-body"><table><tbody>
-          <tr><td class="mono">Mañana</td><td><b>Shirakawa-go</b> (2,5–3 h)</td><td>09:00–17:00</td><td>👀</td><td>0 ¥</td></tr>
-        </tbody></table></div>
+      <details class="day" id="d11">
+        <summary>
+          <div class="sum-left">
+            <div class="badge">7</div>
+            <div>
+              <div class="sum-title">Takayama → Shirakawa-go → Kanazawa</div>
+              <div class="sum-meta">Vie · 7 nov · buses con horarios (reservar)</div>
+            </div>
+          </div>
+          <div class="sum-right">
+            <span class="tag good">🛏️ Kanazawa</span>
+            <span class="tag">🚌 Nohi Bus</span>
+          </div>
+        </summary>
+        <div class="day-body">
+          <table>
+            <thead><tr><th class="mono">Bloque</th><th>Actividad</th><th>Apertura (nov.)</th><th>Entrar / fuera</th><th class="mono">Precio</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">Mañana</td><td>Bus Takayama → Shirakawa-go</td><td class="mono">—</td><td>—</td><td class="mono">—</td></tr>
+              <tr><td class="mono">Mediodía</td><td><b>Shirakawa-go</b> (⏱️ 2,5–3 h) (mirador + paseo)</td><td class="mono">Zona abierta (casas 09:00–17:00)</td><td>👀</td><td class="mono">0 ¥</td></tr>
+              <tr><td class="mono">Tarde</td><td>Bus Shirakawa-go → Kanazawa</td><td class="mono">—</td><td>—</td><td class="mono">—</td></tr>
+            </tbody>
+          </table>
+          <div class="note"><b>Importante:</b> reservar Nohi Bus si es posible; lockers se llenan en temporada.</div>
+        </div>
       </details>
 
-      <details class="day" id="d11"><summary><div class="sum-left"><div class="badge">7</div><div><div class="sum-title">Kanazawa → Kioto</div><div class="sum-meta">Viernes · 7 nov</div></div></div><div class="sum-right"><span class="tag good">🛏️ Kioto</span></div></summary>
-        <div class="day-body"><table><tbody>
-          <tr><td class="mono">Mañana</td><td><b>Kenroku-en</b> · barrios históricos</td><td>08:00–17:00</td><td>🎟️</td><td>~320 ¥</td></tr>
-          <tr><td class="mono">Tarde</td><td>Traslado a Kioto</td><td>—</td><td>—</td><td>—</td></tr>
-        </tbody></table></div>
+      <details class="day" id="d12">
+        <summary>
+          <div class="sum-left">
+            <div class="badge">8</div>
+            <div>
+              <div class="sum-title">Kanazawa → Kioto</div>
+              <div class="sum-meta">Sáb · 8 nov · jardín + barrios históricos + traslado</div>
+            </div>
+          </div>
+          <div class="sum-right">
+            <span class="tag good">🛏️ Kioto</span>
+            <span class="tag">🚆 Billetes</span>
+          </div>
+        </summary>
+        <div class="day-body">
+          <table>
+            <thead><tr><th class="mono">Bloque</th><th>Actividad</th><th>Apertura (nov.)</th><th>Entrar / fuera</th><th class="mono">Precio</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">Mañana</td><td><b>Kenroku-en</b> (⏱️ 2–2,5 h)</td><td class="mono">08:00–17:00</td><td>🎟️</td><td class="mono">~320 ¥</td></tr>
+              <tr><td class="mono">Mediodía</td><td><b>Barrio samurái / geishas</b> (paseo) (⏱️ 1,5–2 h)</td><td class="mono">09:00–17:00</td><td>👀</td><td class="mono">0 ¥</td></tr>
+              <tr><td class="mono">Tarde</td><td>Traslado Kanazawa → Kioto (⏱️ 2–2,5 h)</td><td class="mono">—</td><td>—</td><td class="mono">—</td></tr>
+            </tbody>
+          </table>
+          <div class="note"><b>Maleta:</b> debería estar esperando en Kioto (Takkyūbin desde Tokio).</div>
+        </div>
       </details>
 
-      <!-- KIOTO -->
-      <details class="day" id="d12"><summary><div class="sum-left"><div class="badge">8</div><div><div class="sum-title">Kioto — Higashiyama</div><div class="sum-meta">Sábado · 8 nov</div></div></div><div class="sum-right"><span class="tag good">🛏️ Kioto</span></div></summary>
-        <div class="day-body"><table><tbody>
-          <tr><td class="mono">Mañana</td><td><b>Kiyomizu-dera</b> · <b>Ninenzaka</b></td><td>06:00–18:00</td><td>🎟️</td><td>~400 ¥</td></tr>
-          <tr><td class="mono">Tarde</td><td><b>Gion</b> · <b>Ponto-cho</b></td><td>Abierto</td><td>👀</td><td>—</td></tr>
-        </tbody></table></div>
+      <!-- KIOTO (antes del pico fuerte) -->
+      <details class="day" id="d13">
+        <summary>
+          <div class="sum-left">
+            <div class="badge">9</div>
+            <div>
+              <div class="sum-title">Kioto — Higashiyama · Gion</div>
+              <div class="sum-meta">Dom · 9 nov · Kiyomizu + calles históricas + noche</div>
+            </div>
+          </div>
+          <div class="sum-right">
+            <span class="tag good">🛏️ Kioto</span>
+            <span class="tag warn">🍁 Multitudes</span>
+          </div>
+        </summary>
+        <div class="day-body">
+          <table>
+            <thead><tr><th class="mono">Hora sugerida</th><th>Actividad</th><th>Apertura (nov.)</th><th>Entrar / fuera</th><th class="mono">Precio</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">07:30–10:00</td><td><b>Kiyomizu-dera</b> (⏱️ 2 h)</td><td class="mono">06:00–18:00</td><td>🎟️</td><td class="mono">~400 ¥</td></tr>
+              <tr><td class="mono">10:00–12:00</td><td><b>Ninenzaka / Sannenzaka</b> (⏱️ 2 h)</td><td class="mono">Zona abierta</td><td>👀</td><td class="mono">0 ¥</td></tr>
+              <tr><td class="mono">Tarde</td><td><b>Gion</b> (⏱️ 2–3 h)</td><td class="mono">Zona abierta</td><td>👀</td><td class="mono">0 ¥</td></tr>
+              <tr><td class="mono">Noche</td><td><b>Ponto-cho</b> (⏱️ 1,5–2 h)</td><td class="mono">Zona abierta</td><td>👀/cena</td><td class="mono">—</td></tr>
+            </tbody>
+          </table>
+        </div>
       </details>
 
-      <details class="day" id="d13"><summary><div class="sum-left"><div class="badge">9</div><div><div class="sum-title">Kioto — Tofuku-ji (momiji)</div><div class="sum-meta">Domingo · 9 nov · temprano</div></div></div><div class="sum-right"><span class="tag good">🛏️ Kioto</span><span class="tag warn">🍁 Multitudes</span></div></summary>
-        <div class="day-body"><table><tbody>
-          <tr><td class="mono">08:30</td><td><b>Tofuku-ji</b></td><td>09:00–16:00</td><td>🎟️</td><td>~400 ¥</td></tr>
-        </tbody></table><div class="note">Ir a primera hora reduce colas de forma significativa.</div></div>
+      <details class="day" id="d14">
+        <summary>
+          <div class="sum-left">
+            <div class="badge">10</div>
+            <div>
+              <div class="sum-title">Kioto — Tofuku-ji (muy temprano) + centro</div>
+              <div class="sum-meta">Lun · 10 nov · priorizar momiji a primera hora</div>
+            </div>
+          </div>
+          <div class="sum-right">
+            <span class="tag good">🛏️ Kioto</span>
+            <span class="tag warn">🍁 Multitudes</span>
+          </div>
+        </summary>
+        <div class="day-body">
+          <table>
+            <thead><tr><th class="mono">Hora sugerida</th><th>Actividad</th><th>Apertura (nov.)</th><th>Entrar / fuera</th><th class="mono">Precio</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">08:30–10:00</td><td><b>Tofuku-ji</b> (⏱️ 1–1,25 h)</td><td class="mono">09:00–16:00</td><td>🎟️</td><td class="mono">~400 ¥</td></tr>
+              <tr><td class="mono">11:30–13:00</td><td><b>Nijo-jo</b> (⏱️ 1,5 h)</td><td class="mono">08:45–16:00</td><td>🎟️</td><td class="mono">~1.000 ¥</td></tr>
+              <tr><td class="mono">Tarde</td><td><b>Kinkaku-ji</b> (⏱️ 1,5 h)</td><td class="mono">09:00–17:00</td><td>🎟️</td><td class="mono">~400 ¥</td></tr>
+            </tbody>
+          </table>
+          <div class="note"><b>Razonamiento:</b> Tofuku-ji primero para reducir colas; Kinkaku-ji después.</div>
+        </div>
       </details>
 
-      <details class="day" id="d14"><summary><div class="sum-left"><div class="badge">10</div><div><div class="sum-title">Kioto — Eikando · Nanzen-ji · Ginkaku-ji</div><div class="sum-meta">Lunes · 10 nov</div></div></div><div class="sum-right"><span class="tag good">🛏️ Kioto</span></div></summary>
-        <div class="day-body"><table><tbody>
-          <tr><td class="mono">Mañana</td><td><b>Eikando</b></td><td>09:00–17:00</td><td>🎟️</td><td>~600 ¥</td></tr>
-          <tr><td class="mono">Mediodía</td><td><b>Nanzen-ji</b></td><td>08:40–17:00</td><td>👀</td><td>0 ¥</td></tr>
-          <tr><td class="mono">Tarde</td><td><b>Ginkaku-ji</b></td><td>09:00–17:00</td><td>🎟️</td><td>~500 ¥</td></tr>
-        </tbody></table></div>
+      <details class="day" id="d15">
+        <summary>
+          <div class="sum-left">
+            <div class="badge">11</div>
+            <div>
+              <div class="sum-title">Kioto — Arashiyama</div>
+              <div class="sum-meta">Mar · 11 nov · bosque + jardín + paseo</div>
+            </div>
+          </div>
+          <div class="sum-right">
+            <span class="tag good">🛏️ Kioto</span>
+            <span class="tag good">🧘 Tarde libre</span>
+          </div>
+        </summary>
+        <div class="day-body">
+          <table>
+            <thead><tr><th class="mono">Hora sugerida</th><th>Actividad</th><th>Apertura (nov.)</th><th>Entrar / fuera</th><th class="mono">Precio</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">07:00–08:30</td><td><b>Bosque de bambú</b> (⏱️ 1–1,5 h)</td><td class="mono">Abierto</td><td>👀</td><td class="mono">0 ¥</td></tr>
+              <tr><td class="mono">09:00–10:30</td><td><b>Okochi Sanso</b> (⏱️ 1,5 h)</td><td class="mono">09:00–17:00</td><td>🎟️</td><td class="mono">~1.000 ¥</td></tr>
+              <tr><td class="mono">Tarde</td><td><b>Paseo por Arashiyama</b> (río/puentes/cafés)</td><td class="mono">Zona abierta</td><td>👀</td><td class="mono">—</td></tr>
+            </tbody>
+          </table>
+        </div>
       </details>
 
-      <details class="day" id="d15"><summary><div class="sum-left"><div class="badge">11</div><div><div class="sum-title">Kioto — Arashiyama</div><div class="sum-meta">Martes · 11 nov</div></div></div><div class="sum-right"><span class="tag good">🛏️ Kioto</span><span class="tag good">🧘 Tarde libre</span></div></summary>
-        <div class="day-body"><table><tbody>
-          <tr><td class="mono">Mañana</td><td><b>Bosque de bambú</b> · <b>Okochi Sanso</b></td><td>09:00–17:00</td><td>🎟️</td><td>~1.000 ¥</td></tr>
-        </tbody></table></div>
+      <!-- OSAKA -->
+      <details class="day" id="d16">
+        <summary>
+          <div class="sum-left">
+            <div class="badge">12</div>
+            <div>
+              <div class="sum-title">Kioto → Osaka</div>
+              <div class="sum-meta">Mié · 12 nov · Umeda + Castillo + Shinsekai</div>
+            </div>
+          </div>
+          <div class="sum-right">
+            <span class="tag good">🛏️ Osaka</span>
+            <span class="tag">🎫 JR West</span>
+          </div>
+        </summary>
+        <div class="day-body">
+          <table>
+            <thead><tr><th class="mono">Bloque</th><th>Actividad</th><th>Apertura (nov.)</th><th>Entrar / fuera</th><th class="mono">Precio</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">Mañana</td><td>Traslado Kioto → Osaka (⏱️ 30–45 min)</td><td class="mono">—</td><td>—</td><td class="mono">—</td></tr>
+              <tr><td class="mono">Mañana</td><td><b>Umeda Sky Building</b> (⏱️ 1,5 h)</td><td class="mono">09:30–22:30</td><td>🎟️</td><td class="mono">~1.500 ¥</td></tr>
+              <tr><td class="mono">Tarde</td><td><b>Castillo de Osaka</b> (⏱️ 2 h)</td><td class="mono">09:00–17:00</td><td>🎟️</td><td class="mono">~600 ¥</td></tr>
+              <tr><td class="mono">Noche</td><td><b>Shinsekai</b> + <b>Den Den Town</b> (⏱️ 2–3 h)</td><td class="mono">Zona abierta</td><td>👀</td><td class="mono">—</td></tr>
+            </tbody>
+          </table>
+        </div>
       </details>
 
-      <!-- OSAKA / OESTE -->
-      <details class="day" id="d16"><summary><div class="sum-left"><div class="badge">12</div><div><div class="sum-title">Kioto → Osaka</div><div class="sum-meta">Miércoles · 12 nov</div></div></div><div class="sum-right"><span class="tag good">🛏️ Osaka</span></div></summary>
-        <div class="day-body"><div class="note">Umeda Sky · Castillo de Osaka · Shinsekai.</div></div>
+      <!-- KOYASAN -->
+      <details class="day" id="d17">
+        <summary>
+          <div class="sum-left">
+            <div class="badge">13</div>
+            <div>
+              <div class="sum-title">Osaka → Koyasan (shukubo)</div>
+              <div class="sum-meta">Jue · 13 nov · Oku-no-in + templos + cena shojin</div>
+            </div>
+          </div>
+          <div class="sum-right">
+            <span class="tag good">🛏️ Koyasan</span>
+            <span class="tag warn">📦 Takkyūbin</span>
+          </div>
+        </summary>
+        <div class="day-body">
+          <table>
+            <thead><tr><th class="mono">Bloque</th><th>Actividad</th><th>Apertura (nov.)</th><th>Entrar / fuera</th><th class="mono">Precio</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">Mañana</td><td>Traslado Osaka → Koyasan (⏱️ 2,5–3 h)</td><td class="mono">—</td><td>—</td><td class="mono">—</td></tr>
+              <tr><td class="mono">Mediodía</td><td><b>Oku-no-in</b> (⏱️ 2,5–3 h)</td><td class="mono">08:00–17:00</td><td>👀</td><td class="mono">0 ¥</td></tr>
+              <tr><td class="mono">Tarde</td><td><b>Kongobu-ji</b> + <b>Garan</b> (⏱️ 2–3 h)</td><td class="mono">08:30–17:00</td><td>🎟️</td><td class="mono">~1.000 ¥</td></tr>
+            </tbody>
+          </table>
+          <div class="note"><b>Takkyūbin (mañana):</b> Osaka → Hiroshima. Llevar mochila para 1 noche.</div>
+        </div>
       </details>
 
-      <details class="day" id="d17"><summary><div class="sum-left"><div class="badge">13</div><div><div class="sum-title">Koyasan</div><div class="sum-meta">Jueves · 13 nov</div></div></div><div class="sum-right"><span class="tag good">🛏️ Koyasan</span></div></summary>
-        <div class="day-body"><div class="note">Oku-no-in · shukubo · frío nocturno.</div></div>
+      <details class="day" id="d18">
+        <summary>
+          <div class="sum-left">
+            <div class="badge">14</div>
+            <div>
+              <div class="sum-title">Koyasan → Osaka</div>
+              <div class="sum-meta">Vie · 14 nov · acuario + Dotonbori</div>
+            </div>
+          </div>
+          <div class="sum-right">
+            <span class="tag good">🛏️ Osaka</span>
+            <span class="tag">🎫 JR West</span>
+          </div>
+        </summary>
+        <div class="day-body">
+          <table>
+            <thead><tr><th class="mono">Bloque</th><th>Actividad</th><th>Apertura (nov.)</th><th>Entrar / fuera</th><th class="mono">Precio</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">Mañana</td><td>Traslado Koyasan → Osaka (⏱️ 2,5–3 h)</td><td class="mono">—</td><td>—</td><td class="mono">—</td></tr>
+              <tr><td class="mono">Tarde</td><td><b>Acuario Kaiyukan</b> (⏱️ 2,5–3 h)</td><td class="mono">10:00–20:00</td><td>🎟️</td><td class="mono">~2.700 ¥</td></tr>
+              <tr><td class="mono">Noche</td><td><b>Dotonbori</b> (⏱️ 2–3 h)</td><td class="mono">Zona abierta</td><td>👀</td><td class="mono">—</td></tr>
+            </tbody>
+          </table>
+        </div>
       </details>
 
-      <details class="day" id="d18"><summary><div class="sum-left"><div class="badge">14</div><div><div class="sum-title">Koyasan → Osaka</div><div class="sum-meta">Viernes · 14 nov</div></div></div><div class="sum-right"><span class="tag good">🛏️ Osaka</span></div></summary>
-        <div class="day-body"><div class="note">Acuario Kaiyukan · Dotonbori.</div></div>
+      <details class="day" id="d19">
+        <summary>
+          <div class="sum-left">
+            <div class="badge">15</div>
+            <div>
+              <div class="sum-title">Nara (excursión)</div>
+              <div class="sum-meta">Sáb · 15 nov · templos + jardines</div>
+            </div>
+          </div>
+          <div class="sum-right">
+            <span class="tag good">🛏️ Osaka</span>
+            <span class="tag">🎫 JR West</span>
+          </div>
+        </summary>
+        <div class="day-body">
+          <table>
+            <thead><tr><th class="mono">Bloque</th><th>Actividad</th><th>Apertura (nov.)</th><th>Entrar / fuera</th><th class="mono">Precio</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">Mañana</td><td><b>Yoshiki-en</b> / <b>Isui-en</b> (⏱️ 1,5 h)</td><td class="mono">09:00–17:00</td><td>🎟️</td><td class="mono">~250–1.200 ¥</td></tr>
+              <tr><td class="mono">Mediodía</td><td><b>Todai-ji</b> (⏱️ 2 h)</td><td class="mono">08:00–17:00</td><td>🎟️</td><td class="mono">~600 ¥</td></tr>
+              <tr><td class="mono">Tarde</td><td><b>Nigatsudo</b> (⏱️ 45 min) + <b>Kofuku-ji</b> + <b>Kasuga Taisha</b> (⏱️ 2–2,5 h)</td><td class="mono">08:30–17:00 / 09:00–17:00</td><td>👀/🎟️</td><td class="mono">~0–700 ¥</td></tr>
+            </tbody>
+          </table>
+        </div>
       </details>
 
-      <details class="day" id="d19"><summary><div class="sum-left"><div class="badge">15</div><div><div class="sum-title">Nara (excursión)</div><div class="sum-meta">Sábado · 15 nov</div></div></div><div class="sum-right"><span class="tag good">🛏️ Osaka</span></div></summary>
-        <div class="day-body"><div class="note">Jardines · Todai-ji · Kasuga Taisha.</div></div>
+      <!-- EXCELENTE IDEA: dormir en Miyajima -->
+      <details class="day" id="d20">
+        <summary>
+          <div class="sum-left">
+            <div class="badge">16</div>
+            <div>
+              <div class="sum-title">Osaka → Himeji → Miyajima</div>
+              <div class="sum-meta">Dom · 16 nov · castillo + llegada al atardecer a la isla</div>
+            </div>
+          </div>
+          <div class="sum-right">
+            <span class="tag good">🛏️ Miyajima</span>
+            <span class="tag">🎫 JR West</span>
+            <span class="tag warn">⏱️ Día largo</span>
+          </div>
+        </summary>
+        <div class="day-body">
+          <table>
+            <thead><tr><th class="mono">Bloque</th><th>Actividad</th><th>Apertura (nov.)</th><th>Entrar / fuera</th><th class="mono">Precio</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">Mañana</td><td><b>Castillo de Himeji</b> (⏱️ 2–2,5 h)</td><td class="mono">09:00–16:00</td><td>🎟️</td><td class="mono">~1.000 ¥</td></tr>
+              <tr><td class="mono">Mediodía</td><td><b>Jardines Koko-en</b> (⏱️ 45 min)</td><td class="mono">09:00–17:00</td><td>🎟️</td><td class="mono">~310 ¥</td></tr>
+              <tr><td class="mono">Tarde</td><td>Traslado Himeji → Miyajimaguchi + ferry a Miyajima</td><td class="mono">—</td><td>—</td><td class="mono">—</td></tr>
+              <tr><td class="mono">Atardecer</td><td><b>Torii flotante</b> (exterior) + paseo nocturno</td><td class="mono">Abierto</td><td>👀</td><td class="mono">0 ¥</td></tr>
+            </tbody>
+          </table>
+          <div class="note"><b>Por qué dormir aquí:</b> ver el torii con menos gente (noche/amanecer) cambia completamente la experiencia.</div>
+        </div>
       </details>
 
-      <details class="day" id="d20"><summary><div class="sum-left"><div class="badge">16</div><div><div class="sum-title">Osaka → Himeji → Hiroshima</div><div class="sum-meta">Domingo · 16 nov</div></div></div><div class="sum-right"><span class="tag good">🛏️ Hiroshima</span></div></summary>
-        <div class="day-body"><div class="note">Castillo de Himeji · Parque y Museo de la Paz.</div></div>
+      <details class="day" id="d21">
+        <summary>
+          <div class="sum-left">
+            <div class="badge">17</div>
+            <div>
+              <div class="sum-title">Miyajima (mañana) → Hiroshima / Osaka / vuelo</div>
+              <div class="sum-meta">Lun · 17 nov · santuario + templos + regreso</div>
+            </div>
+          </div>
+          <div class="sum-right">
+            <span class="tag">✈️ Regreso</span>
+            <span class="tag">🎫 JR West</span>
+          </div>
+        </summary>
+        <div class="day-body">
+          <table>
+            <thead><tr><th class="mono">Bloque</th><th>Actividad</th><th>Apertura (nov.)</th><th>Entrar / fuera</th><th class="mono">Precio</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">Mañana</td><td><b>Itsukushima-jinja</b> (⏱️ 1–1,5 h)</td><td class="mono">06:30–17:30</td><td>🎟️</td><td class="mono">~300 ¥</td></tr>
+              <tr><td class="mono">Mañana</td><td><b>Daisho-in</b> (⏱️ 1–1,5 h)</td><td class="mono">08:00–17:00</td><td>👀</td><td class="mono">0 ¥</td></tr>
+              <tr><td class="mono">Mediodía</td><td><b>Senjokaku</b> + <b>Momiji-dani</b> (⏱️ 2–2,5 h)</td><td class="mono">08:30–17:00</td><td>🎟️/👀</td><td class="mono">~100 ¥</td></tr>
+              <tr><td class="mono">Tarde</td><td>Ferry → traslado a estación/aeropuerto (según vuelo)</td><td class="mono">—</td><td>—</td><td class="mono">—</td></tr>
+            </tbody>
+          </table>
+          <div class="note"><b>Consejo:</b> si el vuelo es temprano, dormir la noche final cerca del punto de salida suele reducir estrés.</div>
+        </div>
       </details>
 
-      <details class="day" id="d21"><summary><div class="sum-left"><div class="badge">17</div><div><div class="sum-title">Miyajima · Regreso</div><div class="sum-meta">Lunes · 17 nov</div></div></div><div class="sum-right"><span class="tag">✈️ Regreso</span></div></summary>
-        <div class="day-body"><div class="note">Itsukushima · Daisho-in · Torii flotante.</div></div>
-      </details>
     </section>
   </div>
 </main>
-<footer class="wrap">Itinerario optimizado por fechas reales y patrones de afluencia (otoño).</footer>
+
+<footer class="wrap">Versión: anti-masificaciones + noches previas (Nikko, Kawaguchiko, Miyajima). Números de día corresponden a fechas reales.</footer>
+
 <script>
-  const days=[...document.querySelectorAll('details.day')];
-  const nav=document.getElementById('nav');
-  const groups={"Tokio":['d1','d2','d3','d4','d5','d6','d7','d8'],"Alpes":['d9','d10','d11'],"Kioto":['d12','d13','d14','d15'],"Osaka":['d16','d17','d18','d19'],"Hiroshima":['d20','d21']};
-  Object.entries(groups).forEach(([g,ids])=>{const wrap=document.createElement('div');wrap.className='group';wrap.innerHTML=`<div class="gttl">${g}</div>`;ids.forEach(id=>{const d=document.getElementById(id);if(!d)return;const a=document.createElement('a');a.href='#'+id;a.textContent=d.querySelector('.sum-title').textContent;wrap.appendChild(a)});nav.appendChild(wrap)});
-  document.getElementById('expandAll').onclick=()=>days.forEach(d=>d.open=true);
-  document.getElementById('collapseAll').onclick=()=>days.forEach(d=>d.open=false);
+  // Índice lateral
+  const days = [...document.querySelectorAll('details.day')];
+  const nav = document.getElementById('nav');
+
+  const groups = {
+    "Llegada": ["d0"],
+    "Tokio": ["d1","d2","d3","d4","d5"],
+    "Nikko (noche previa)": ["d6","d7"],
+    "Fuji (noche previa)": ["d8","d9"],
+    "Alpes": ["d10","d11","d12"],
+    "Kioto": ["d13","d14","d15"],
+    "Osaka / Koyasan / Nara": ["d16","d17","d18","d19"],
+    "Oeste (Miyajima noche)": ["d20","d21"]
+  };
+
+  Object.entries(groups).forEach(([g, ids]) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'group';
+    const gttl = document.createElement('div');
+    gttl.className = 'gttl';
+    gttl.textContent = g;
+    wrap.appendChild(gttl);
+
+    ids.forEach(id => {
+      const d = document.getElementById(id);
+      if(!d) return;
+      const a = document.createElement('a');
+      a.href = '#'+id;
+      a.textContent = d.querySelector('.sum-title')?.textContent || id;
+      wrap.appendChild(a);
+    });
+    nav.appendChild(wrap);
+  });
+
+  document.getElementById('expandAll').onclick = () => days.forEach(d => d.open = true);
+  document.getElementById('collapseAll').onclick = () => days.forEach(d => d.open = false);
+
+  // Enlaces a Google Maps al tocar el nombre (en negrita)
+  function mapsUrlForPlace(name){
+    const placeMap = {
+      // TOKIO
+      "Shinjuku Gyoen":"https://www.google.com/maps/search/?api=1&query=Shinjuku+Gyoen+National+Garden",
+      "Mirador Ayuntamiento de Tokio":"https://www.google.com/maps/search/?api=1&query=Tokyo+Metropolitan+Government+Building+Observatory",
+      "Omoide Yokocho":"https://www.google.com/maps/search/?api=1&query=Omoide+Yokocho+Tokyo",
+      "Kabukicho":"https://www.google.com/maps/search/?api=1&query=Kabukicho+Tokyo",
+      "Golden Gai":"https://www.google.com/maps/search/?api=1&query=Shinjuku+Golden+Gai",
+      "Meiji Jingu":"https://www.google.com/maps/search/?api=1&query=Meiji+Jingu",
+      "Takeshita-dori":"https://www.google.com/maps/search/?api=1&query=Takeshita+dori",
+      "Shibuya Crossing":"https://www.google.com/maps/search/?api=1&query=Shibuya+Crossing",
+      "Shibuya Sky":"https://www.google.com/maps/search/?api=1&query=Shibuya+Sky",
+      "Senso-ji":"https://www.google.com/maps/search/?api=1&query=Senso-ji",
+      "Paseo río Sumida":"https://www.google.com/maps/search/?api=1&query=Sumida+River+walk",
+      "Tokyo Skytree":"https://www.google.com/maps/search/?api=1&query=Tokyo+Skytree",
+      "Parque Ueno":"https://www.google.com/maps/search/?api=1&query=Ueno+Park",
+      "Ameyoko":"https://www.google.com/maps/search/?api=1&query=Ameya-Yokocho",
+      "Akihabara":"https://www.google.com/maps/search/?api=1&query=Akihabara",
+      "teamLab Planets":"https://www.google.com/maps/search/?api=1&query=teamLab+Planets+TOKYO",
+      "Explorar Odaiba":"https://www.google.com/maps/search/?api=1&query=Odaiba",
+      "Torre de Tokio":"https://www.google.com/maps/search/?api=1&query=Tokyo+Tower",
+      "Umeda Sky Building":"https://www.google.com/maps/search/?api=1&query=Umeda+Sky+Building",
+      // NIKKO
+      "Puente Shinkyo":"https://www.google.com/maps/search/?api=1&query=Shinkyo+Bridge",
+      "Santuario Toshogu":"https://www.google.com/maps/search/?api=1&query=Nikko+Toshogu",
+      "Cascada Kegon":"https://www.google.com/maps/search/?api=1&query=Kegon+Falls",
+      "Lago Chuzenji":"https://www.google.com/maps/search/?api=1&query=Lake+Chuzenji",
+      // FUJI
+      "Pagoda Chureito":"https://www.google.com/maps/search/?api=1&query=Chureito+Pagoda",
+      "Arakura Fuji Sengen":"https://www.google.com/maps/search/?api=1&query=Arakura+Fuji+Sengen+Shrine",
+      "Lago Kawaguchi":"https://www.google.com/maps/search/?api=1&query=Lake+Kawaguchi",
+      "Mt. Fuji Panoramic Ropeway":"https://www.google.com/maps/search/?api=1&query=Mt.+Fuji+Panoramic+Ropeway",
+      // ALPES
+      "Casco histórico de Takayama":"https://www.google.com/maps/search/?api=1&query=Sanmachi+Suji+Takayama",
+      "Shirakawa-go":"https://www.google.com/maps/search/?api=1&query=Shirakawa-go",
+      "Kenroku-en":"https://www.google.com/maps/search/?api=1&query=Kenroku-en",
+      // KIOTO
+      "Kiyomizu-dera":"https://www.google.com/maps/search/?api=1&query=Kiyomizu-dera",
+      "Ninenzaka / Sannenzaka":"https://www.google.com/maps/search/?api=1&query=Ninenzaka+Sannenzaka",
+      "Gion":"https://www.google.com/maps/search/?api=1&query=Gion+Kyoto",
+      "Ponto-cho":"https://www.google.com/maps/search/?api=1&query=Ponto-cho",
+      "Tofuku-ji":"https://www.google.com/maps/search/?api=1&query=Tofuku-ji",
+      "Nijo-jo":"https://www.google.com/maps/search/?api=1&query=Nijo+Castle",
+      "Kinkaku-ji":"https://www.google.com/maps/search/?api=1&query=Kinkaku-ji",
+      "Bosque de bambú":"https://www.google.com/maps/search/?api=1&query=Arashiyama+Bamboo+Grove",
+      "Okochi Sanso":"https://www.google.com/maps/search/?api=1&query=Okochi+Sanso+Garden",
+      "Paseo por Arashiyama":"https://www.google.com/maps/search/?api=1&query=Arashiyama",
+      // KOYASAN / NARA / OESTE
+      "Oku-no-in":"https://www.google.com/maps/search/?api=1&query=Okunoin+Cemetery+Koyasan",
+      "Kongobu-ji":"https://www.google.com/maps/search/?api=1&query=Kongobu-ji",
+      "Acuario Kaiyukan":"https://www.google.com/maps/search/?api=1&query=Osaka+Aquarium+Kaiyukan",
+      "Dotonbori":"https://www.google.com/maps/search/?api=1&query=Dotonbori",
+      "Todai-ji":"https://www.google.com/maps/search/?api=1&query=Todai-ji",
+      "Kasuga Taisha":"https://www.google.com/maps/search/?api=1&query=Kasuga+Taisha",
+      "Castillo de Himeji":"https://www.google.com/maps/search/?api=1&query=Himeji+Castle",
+      "Jardines Koko-en":"https://www.google.com/maps/search/?api=1&query=Koko-en+Garden",
+      "Torii flotante":"https://www.google.com/maps/search/?api=1&query=Itsukushima+Floating+Torii",
+      "Itsukushima-jinja":"https://www.google.com/maps/search/?api=1&query=Itsukushima+Shrine",
+      "Daisho-in":"https://www.google.com/maps/search/?api=1&query=Daisho-in+Temple+Miyajima",
+      "Momiji-dani":"https://www.google.com/maps/search/?api=1&query=Momijidani+Park+Miyajima"
+    };
+    return placeMap[name] || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + ', Japan')}`;
+  }
+
+  function linkifyBoldPlaces(){
+    const nodes = document.querySelectorAll('details.day tbody td:nth-child(2) b');
+    nodes.forEach(b => {
+      const name = (b.textContent || '').trim();
+      if(!name) return;
+      if(b.querySelector('a')) return;
+      const a = document.createElement('a');
+      a.className = 'maplink';
+      a.href = mapsUrlForPlace(name);
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = name;
+      b.textContent = '';
+      b.appendChild(a);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', linkifyBoldPlaces);
 </script>
+
 </body>
 </html>
