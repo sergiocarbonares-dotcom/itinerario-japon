@@ -1,245 +1,194 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Itinerario Japón 2026 — Guía operativa</title>
-  <style>
-    :root{
-      --bg:#0b0f14; --panel:#121826; --text:#e8eefc; --muted:#a8b3cf;
-      --accent:#7dd3fc; --border:rgba(255,255,255,.12);
-      --shadow:0 10px 30px rgba(0,0,0,.35); --radius:16px;
-      --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
-      --sans:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,"Noto Sans";
-    }
-    *{box-sizing:border-box}
-    body{
-      margin:0; font-family:var(--sans); color:var(--text);
-      background: radial-gradient(1200px 700px at 15% 0%, rgba(167,139,250,.18), transparent 55%),
-                  radial-gradient(900px 600px at 85% 10%, rgba(125,211,252,.18), transparent 50%),
-                  var(--bg);
-    }
-    header{
-      position:sticky; top:0; z-index:10;
-      background:rgba(11,15,20,.7); backdrop-filter:blur(10px);
-      border-bottom:1px solid var(--border);
-    }
-    .header-inner{
-      display:flex; gap:14px; align-items:center; justify-content:space-between;
-      padding:14px 18px; max-width:1200px; margin:0 auto;
-    }
-    .brand h1{margin:0; font-size:16px}
-    .brand .sub{color:var(--muted); font-size:12px; margin-top:2px}
-    .tools{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
-    .search{
-      width:min(420px, 62vw); padding:10px 14px; border-radius:999px;
-      background:rgba(255,255,255,.06); border:1px solid var(--border);
-      color:var(--text); outline:none;
-    }
-    .btn{
-      cursor:pointer; padding:10px 12px; border-radius:999px;
-      background:rgba(255,255,255,.06); border:1px solid var(--border);
-      color:var(--text);
-    }
-    .btn:hover{background:rgba(255,255,255,.10)}
-    main{
-      max-width:1200px; margin:0 auto; padding:18px;
-      display:grid; grid-template-columns:320px 1fr; gap:16px;
-    }
-    @media (max-width:920px){
-      main{grid-template-columns:1fr}
-      nav{position:relative; top:auto}
-    }
-    nav{
-      position:sticky; top:66px; align-self:start;
-      background:rgba(18,24,38,.7); border:1px solid var(--border);
-      border-radius:var(--radius); box-shadow:var(--shadow); padding:10px;
-    }
-    .nav-title{font-size:12px; color:var(--muted); padding:10px 10px 6px}
-    .nav-list{max-height:calc(100vh - 140px); overflow:auto; padding:0 6px 6px}
-    .nav-item{
-      display:block; padding:10px 10px; border-radius:12px; text-decoration:none;
-      color:var(--text); border:1px solid transparent;
-    }
-    .nav-item:hover{background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.10)}
-    .nav-item small{color:var(--muted); display:block; margin-top:2px; font-size:11px}
-    .content{display:flex; flex-direction:column; gap:12px}
-    .card{
-      background:rgba(18,24,38,.75); border:1px solid var(--border);
-      border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden;
-    }
-    .card-head{
-      display:flex; gap:10px; align-items:flex-start; justify-content:space-between;
-      padding:14px 16px; cursor:pointer;
-    }
-    .badge{
-      font-size:11px; color:var(--muted);
-      border:1px solid rgba(255,255,255,.12); padding:4px 8px; border-radius:999px;
-      white-space:nowrap;
-    }
-    .card h2{margin:0; font-size:15px}
-    .card .meta{margin-top:4px; color:var(--muted); font-size:12px}
-    .chev{width:18px; height:18px; opacity:.8; transition:transform .2s ease; margin-top:2px}
-    .card[open] .chev{transform:rotate(180deg)}
-    .page-text{
-      padding:0 16px 16px;
-      font-family:var(--mono); font-size:12.5px; line-height:1.55;
-    }
-    .hr{height:1px; background:var(--border); margin:0 16px 14px}
-    .footer-note{color:var(--muted); font-size:12px; padding:14px 16px; border-top:1px solid var(--border)}
-    mark{background:rgba(125,211,252,.22); color:var(--text); padding:0 .2em; border-radius:.25em}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Viaje a Japón - Itinerario</title>
+    <style>
+        :root {
+            --primary: #bc002d; /* Rojo Japón */
+            --secondary: #2d2d2d;
+            --bg: #f4f4f4;
+            --white: #ffffff;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: var(--secondary); background: var(--bg); margin: 0; padding: 0; }
+        header { background: var(--primary); color: var(--white); padding: 2rem 1rem; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        nav { background: var(--secondary); color: white; padding: 0.5rem; position: sticky; top: 0; z-index: 100; display: flex; overflow-x: auto; gap: 1rem; }
+        nav a { color: white; text-decoration: none; font-size: 0.9rem; white-space: nowrap; padding: 5px 10px; }
+        .container { max-width: 800px; margin: 20px auto; padding: 0 15px; }
+        .card { background: var(--white); border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        h2 { color: var(--primary); border-bottom: 2px solid var(--primary); padding-bottom: 5px; }
+        h3 { color: #555; margin-top: 25px; }
+        .itinerary-item { border-left: 3px solid var(--primary); padding-left: 15px; margin: 15px 0; }
+        .time { font-weight: bold; color: var(--primary); display: block; }
+        .info-tag { font-size: 0.85rem; background: #eee; padding: 2px 8px; border-radius: 4px; margin-right: 5px; display: inline-block; margin-top: 5px; }
+        .tip { background: #fff3cd; border-left: 5px solid #ffc107; padding: 10px; margin: 15px 0; font-style: italic; }
+        .logistics { background: #e2f0fe; border-radius: 8px; padding: 15px; margin: 10px 0; }
+        footer { text-align: center; padding: 20px; color: #888; font-size: 0.8rem; }
+    </style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <h1>Itinerario Japón 2026 — Guía operativa</h1>
-        <div class="sub">Conversión del PDF “itinerario preliminar 2” a HTML (contenido íntegro, sin recortes)</div>
-      </div>
-      <div class="tools">
-        <input id="search" class="search" type="search" placeholder="Buscar (ej. 'Kōyasan', 'Nikko', 'bus', '¥', 'Shibuya Sky')…">
-        <button class="btn" id="expandAll" type="button">Expandir todo</button>
-        <button class="btn" id="collapseAll" type="button">Contraer todo</button>
-      </div>
-    </div>
-  </header>
 
-  <main>
-    <nav>
-      <div class="nav-title">Navegación</div>
-      <div class="nav-list" id="navList">
-        <a class="nav-item" href="#p1"><strong>Página 1</strong><small>🏯 GUÍA OPERATIVA: OSAKA (3 DÍAS)Base: Namba | Temporada: Otoño (Anochece ≈ 17:00)</small></a>
-        <a class="nav-item" href="#p2"><strong>Página 2</strong><small>🎢 DÍA 3: UNIVERSAL STUDIOS JAPAN (USJ)Enfoque: Día completo de parque temático.</small></a>
-        <a class="nav-item" href="#p3"><strong>Página 3</strong><small>🎫 ACTIVACIÓN DE BONO DE TRANSPORTE ✅Activar JR West Kansai–Hiroshima Pass el día 4 antes del primer shinkansen.</small></a>
-        <a class="nav-item" href="#p4"><strong>Página 4</strong><small>🗓 DÍA 4: OSAKA → HIMEJI → HIROSHIMA</small></a>
-        <a class="nav-item" href="#p5"><strong>Página 5</strong><small>🗓 DÍA 5: HIROSHIMA CIUDAD COMPLETA</small></a>
-        <a class="nav-item" href="#p6"><strong>Página 6</strong><small>🗓 DÍA 6: MIYAJIMA DÍA COMPLETO + NOCHE EN LA ISLA</small></a>
-        <a class="nav-item" href="#p7"><strong>Página 7</strong><small>🗓 DÍA 7: MIYAJIMA → HIROSHIMA → OSAKA (DÍA DE RESET)</small></a>
-        <a class="nav-item" href="#p8"><strong>Página 8</strong><small>🗓 DÍA 8: OSAKA → KŌYASAN (DÍA COMPLETO + NOCHE EN SHUKUBŌ)</small></a>
-        <a class="nav-item" href="#p9"><strong>Página 9</strong><small>🏯 BLOQUE KIOTO + NARA (DÍAS 9–14)</small></a>
-        <a class="nav-item" href="#p10"><strong>Página 10</strong><small>🗓 DÍA 9: LLEGADA A KIOTO + GION & PONTO-CHŌ</small></a>
-        <a class="nav-item" href="#p11"><strong>Página 11</strong><small>🗓 DÍA 10: FUSHIMI INARI + TŌFUKU-JI</small></a>
-        <a class="nav-item" href="#p12"><strong>Página 12</strong><small>🗓 DÍA 11: EXCURSIÓN COMPLETA A NARA</small></a>
-        <a class="nav-item" href="#p13"><strong>Página 13</strong><small>🗓 DÍA 12: HIGASHIYAMA ICÓNICO (KIYOMIZU → SANNENZAKA/NINENZAKA → KŌDAI-JI → YASAKA)</small></a>
-        <a class="nav-item" href="#p14"><strong>Página 14</strong><small>🗓 DÍA 13: ZEN SIN MASAS (FESTIVO) SHISENDŌ + DAITOKU-JI</small></a>
-        <a class="nav-item" href="#p15"><strong>Página 15</strong><small>🗓 DÍA 14: ARASHIYAMA + SALIDA A KANAZAWA</small></a>
-        <a class="nav-item" href="#p16"><strong>Página 16</strong><small>🏯 BLOQUE KANAZAWA + SHIRAKAWA-GŌ + SALIDA A TOKIO (DÍAS 15–17)</small></a>
-        <a class="nav-item" href="#p17"><strong>Página 17</strong><small>🗓 DÍA 15: KANAZAWA CIUDAD COMPLETA</small></a>
-        <a class="nav-item" href="#p18"><strong>Página 18</strong><small>🗓 DÍA 16: SHIRAKAWA-GŌ (EXCURSIÓN DESDE KANAZAWA)</small></a>
-        <a class="nav-item" href="#p19"><strong>Página 19</strong><small>🗓 DÍA 17: KANAZAWA → TOKIO (DÍA DE LLEGADA)</small></a>
-        <a class="nav-item" href="#p20"><strong>Página 20</strong><small>🏙 BLOQUE TOKIO + NIKKO + SALIDA (DÍAS 18–23)</small></a>
-        <a class="nav-item" href="#p21"><strong>Página 21</strong><small>🗓 DÍA 18: ASAKUSA + YANAKA</small></a>
-        <a class="nav-item" href="#p22"><strong>Página 22</strong><small>🗓 DÍA 19: UENO + AMEYOKO + AKIHABARA</small></a>
-        <a class="nav-item" href="#p23"><strong>Página 23</strong><small>🗓 DÍA 20: EXCURSIÓN A NIKKO</small></a>
-        <a class="nav-item" href="#p24"><strong>Página 24</strong><small>🗓 DÍA 21: KOISHIKAWA → TOKYO STATION → KABUKIZA → teamLab → ODAIBA</small></a>
-        <a class="nav-item" href="#p25"><strong>Página 25</strong><small>🗓 DÍA 22: MEIJI → SHINJUKU GYOEN → SHIBUYA → SHIBUYA SKY → KABUKICHŌ / 🗓 DÍA 23: SALIDA</small></a>
-      </div>
-    </nav>
+<header>
+    <h1>NUESTRO VIAJE A JAPÓN</h1>
+    <p>Guía Operativa Detallada</p>
+</header>
 
-    <div class="content" id="content">
+<nav>
+    <a href="#osaka">Osaka</a>
+    <a href="#himeji-hiroshima">Himeji/Hiroshima</a>
+    <a href="#miyajima">Miyajima</a>
+    <a href="#koyasan">Kōyasan</a>
+    <a href="#kyoto">Kioto/Nara</a>
+    <a href="#kanazawa">Kanazawa/Tokio</a>
+</nav>
 
-      <!-- Página 1 -->
-      <details class="card" id="p1" data-page="1">
-        <summary class="card-head">
-          <div>
-            <h2>Página 1</h2>
-            <div class="meta">🏯 GUÍA OPERATIVA: OSAKA (3 DÍAS)Base: Namba | Temporada: Otoño (Anochece ≈ 17:00)</div>
-          </div>
-          <div style="display:flex; gap:10px; align-items:center;">
-            <span class="badge">PDF · pág. 1/25</span>
-            <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-        </summary>
-        <div class="hr"></div>
-        <div class="page-text" data-raw="">
-🏯 GUÍA OPERATIVA: OSAKA (3 DÍAS)Base: Namba | Temporada: Otoño (Anochece ≈ 17:00)<br>
-🗓 DÍA 1: INMERSIÓN EN NAMBAEnfoque: Llegada, templos visuales y gastronomía callejera.<br>
-•<br>
-💰 Presupuesto comida: 800 – 1.500 ¥ (en mercado).•⏱ Tiempo total: 3 horas aprox.•<br>
-🚶 Transporte: Todo a pie desde la zona de Namba.<br>
-🗓 DÍA 2: OSAKA TOTAL (DÍA FUERTE)Enfoque: Historia, cultura retro y vistas panorámicas.<br>
-🌅 Mañana: Tradición y Barrios Retro•09:00 | Shitennō-ji (✅ Entrar)◦Detalle: Entra al recinto interior (Garan) para ver la pagoda y templo central.◦⏱ Visita: 1h – 1h30◦💰 Entrada: 300 ¥ (Garan)•10:30 | Shinsekai + Tsūtenkaku (📸 Exterior opcional subir)◦⏱ Paseo: 1h – 1h30◦💰 Subida Tsūtenkaku (opcional): ~1.000 ¥◦📸 Foto: zona retro, neones, torre<br>
-🍽 Almuerzo recomendado: 12:30 – 13:30 (kushikatsu o ramen por Tennoji/Shinsekai)<br>
-🌇 Tarde: Cultura pop + Castillo•13:30 | Castillo de Osaka (📸 Exterior recomendado)◦⏱ Paseo exterior: 1h◦💰 Entrada museo interior (opcional): 600 ¥•15:30 | Den Den Town (Nipponbashi) (🛍 Compras)◦⏱ Tiempo: 1h30 – 2h30◦📌 Tiendas: Super Potato, Mandarake, Animate, arcades<br>
-🌃 Noche: Mirador y Cena•17:30 | Umeda Sky Building (✅ Subida)◦⏱ Tiempo: 1h30◦💰 Entrada: 2.000 ¥•19:30 | Cena en Umeda o vuelta a Namba•21:00 | Paseo nocturno Dotonbori (📸 Glico Sign)<br>
-📌 Consejos Osaka•Evita cargar maleta el día 4 → usa takkyubin tras USJ si procede.•Compra IC card (ICOCA) para metro + JR.<br>
-📦 Takkyubin recomendado•Día 3 noche: Osaka → Hiroshima (maleta grande). Lleva mochila con 1 día. </div>
-        <div class="footer-note">Fin del contenido de la página 1.</div>
-      </details>
+<div class="container">
 
-      <!-- Página 2 -->
-      <details class="card" id="p2" data-page="2">
-        <summary class="card-head">
-          <div>
-            <h2>Página 2</h2>
-            <div class="meta">🎢 DÍA 3: UNIVERSAL STUDIOS JAPAN (USJ)Enfoque: Día completo de parque temático.</div>
-          </div>
-          <div style="display:flex; gap:10px; align-items:center;">
-            <span class="badge">PDF · pág. 2/25</span>
-            <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-        </summary>
-        <div class="hr"></div>
-        <div class="page-text">
-🎢 DÍA 3: UNIVERSAL STUDIOS JAPAN (USJ)Enfoque: Día completo de parque temático.<br>
-•⏱ Tiempo total: 9h – 10h•🚆 Transporte: JR Yumesaki Line (Universal City) desde Osaka<br>
-⏰ Recomendación: Llegar antes de apertura (08:30 aprox).<br>
-🎟 Entradas•Precio variable según fecha (calendario USJ).•Express Pass opcional si quieres asegurar Mario/Harry Potter con menos colas.<br>
-📌 Estrategia•Prioriza 2–3 zonas fuertes (Nintendo World, Wizarding World, Jurassic Park, etc.).•Comida dentro: 1.500 – 2.500 ¥•Cena fuera en Namba si prefieres ahorrar.<br>
-📦 Takkyubin recomendado•Tras volver al hotel: enviar Osaka → Hiroshima (maleta grande) para el Día 4 sin equipaje. </div>
-        <div class="footer-note">Fin del contenido de la página 2.</div>
-      </details>
+    <section id="osaka">
+        <div class="card">
+            <h2>Bloque Osaka (3 días)</h2>
+            <div class="logistics">
+                <strong>Premisas:</strong>
+                <ul>
+                    <li>Base: zona Namba[cite: 1].</li>
+                    <li>Luz: Prioriza exteriores antes de las 16:30 (anochece ~17:00)[cite: 1].</li>
+                    <li>Transporte: Metro/JR con tarjeta IC (Suica/Pasmo)[cite: 1].</li>
+                </ul>
+            </div>
 
-      <!-- Páginas 3–25 -->
-      <!-- IMPORTANTE: Para “no eliminar absolutamente nada”, continúa pegando aquí el contenido íntegro de las páginas 3 a 25
-           tal y como aparece en tu PDF, respetando líneas y símbolos (usa <br> para saltos de línea).
-           Si quieres, puedo devolverte el HTML completo ya rellenado con las 25 páginas en un único archivo. -->
-    </div>
-  </main>
+            <h3>Día 1: Inmersión Namba</h3>
+            <p><em>Objetivo: Aterrizar, fotos icónicas y cena fácil[cite: 3].</em></p>
+            
+            <div class="itinerary-item">
+                <span class="time">16:30 - 17:10</span>
+                <strong>Namba Yasaka Shrine</strong>
+                <span class="info-tag">Gratis</span><span class="info-tag">Paseo corto</span>
+                <p>Foto obligatoria: Cabeza de león frontal[cite: 4].</p>
+            </div>
 
-  <script>
-    (function(){
-      const search = document.getElementById('search');
-      const cards = Array.from(document.querySelectorAll('details.card'));
-      const navItems = Array.from(document.querySelectorAll('.nav-item'));
+            <div class="itinerary-item">
+                <span class="time">17:15 - 18:15</span>
+                <strong>Mercado Kuromon Ichiba</strong>
+                <p>Ideal para picar algo antes de que cierren los puestos[cite: 4].</p>
+            </div>
 
-      function highlight(el, query){
-        const raw = el.getAttribute('data-raw') || el.innerHTML;
-        el.setAttribute('data-raw', raw);
-        if(!query){ el.innerHTML = raw; return; }
-        const q = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const re = new RegExp(q, 'gi');
-        el.innerHTML = raw.replace(re, m => `<mark>${m}</mark>`);
-      }
+            <div class="itinerary-item">
+                <span class="time">19:00 - 21:00</span>
+                <strong>Dotonbori + Glico Sign</strong>
+                <p>Paseo nocturno y cena en calles paralelas para evitar colas[cite: 4].</p>
+            </div>
 
-      function applyFilter(){
-        const q = search.value.trim().toLowerCase();
-        cards.forEach(card=>{
-          const hit = !q || card.innerText.toLowerCase().includes(q);
-          card.style.display = hit ? '' : 'none';
-          if(hit) highlight(card.querySelector('.page-text'), search.value.trim());
-        });
-        navItems.forEach(a=>{
-          const id = a.getAttribute('href').slice(1);
-          const card = document.getElementById(id);
-          a.style.display = (card && card.style.display !== 'none') ? '' : 'none';
-        });
-      }
+            <h3>Día 2: Osaka "Fuerte"</h3>
+            <div class="itinerary-item">
+                <span class="time">09:00 - 10:20</span>
+                <strong>Shitennō-ji</strong>
+                <span class="info-tag">¥300 recinto interior</span>
+                <p>Llegar temprano para evitar afluencia[cite: 7].</p>
+            </div>
+            <div class="tip">Consejo: El cuello de botella es Umeda al atardecer; mantén los márgenes[cite: 7].</div>
 
-      search.addEventListener('input', applyFilter);
-      document.getElementById('expandAll').addEventListener('click', ()=>cards.forEach(c=>c.open=true));
-      document.getElementById('collapseAll').addEventListener('click', ()=>cards.forEach(c=>c.open=false));
+            <h3>Día 3: Universal Studios Japan</h3>
+            <div class="logistics">
+                <strong>Estrategia:</strong> Estar allí a las 08:30. Si priorizas Nintendo World, usa la app para entrada temporizada nada más entrar[cite: 9, 12].
+            </div>
+        </div>
+    </section>
 
-      function openFromHash(){
-        const id = location.hash.replace('#','');
-        if(!id) return;
-        const el = document.getElementById(id);
-        if(el && el.tagName.toLowerCase()==='details') el.open = true;
-      }
-      window.addEventListener('hashchange', openFromHash);
-      openFromHash();
-    })();
-  </script>
+    <section id="himeji-hiroshima">
+        <div class="card">
+            <h2>Bloque Himeji / Hiroshima / Miyajima</h2>
+            <div class="logistics">
+                <strong>Transporte:</strong> Activar el <em>JR West Kansai-Hiroshima Area Pass</em> el Día 4[cite: 20].
+                <br><strong>Equipaje:</strong> Enviar maleta grande de Osaka a Hiroshima la noche del Día 3[cite: 21].
+            </div>
+
+            <h3>Día 4: Himeji y traslado</h3>
+            <div class="itinerary-item">
+                <span class="time">09:00 - 11:30</span>
+                <strong>Castillo de Himeji</strong>
+                <span class="info-tag">¥1.000 (solo castillo)</span>
+                <p>Visita al interior (2-2.5h)[cite: 24].</p>
+            </div>
+
+            <h3>Día 5: Hiroshima Ciudad</h3>
+            <div class="itinerary-item">
+                <span class="time">10:30 - 12:30</span>
+                <strong>Museo de la Paz</strong>
+                <span class="info-tag">¥200</span>
+                <p>Núcleo del día; no intentes acortar esta visita[cite: 27, 33].</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="miyajima">
+        <div class="card">
+            <h2>Día 6: Miyajima Completo</h2>
+            <div class="itinerary-item">
+                <span class="time">10:00</span>
+                <strong>Santuario Itsukushima</strong>
+                <p>Foto desde las pasarelas y el gran Torii[cite: 29].</p>
+            </div>
+            <div class="itinerary-item">
+                <span class="time">14:30</span>
+                <strong>Templo Daishō-in</strong>
+                <p>Llevar efectivo para donativos y puestos callejeros[cite: 29, 34].</p>
+            </div>
+            <div class="tip">Nota: La noche en la isla ofrece una afluencia muy baja y una experiencia única[cite: 30].</div>
+        </div>
+    </section>
+
+    <section id="koyasan">
+        <div class="card">
+            <h2>Día 8: Kōyasan y Noche en Shukubō</h2>
+            <div class="logistics">
+                <strong>Transporte:</strong> No entra el pase JR. Usar <em>Kōyasan World Heritage Ticket</em> (Nankai)[cite: 45, 46].
+            </div>
+            <div class="itinerary-item">
+                <span class="time">13:30 - 15:45</span>
+                <strong>Cementerio Okunoin</strong>
+                <p>Paseo sagrado de 2km. Silencio en el tramo final, no fotos en el mausoleo[cite: 48].</p>
+            </div>
+            <div class="itinerary-item">
+                <span class="time">17:30</span>
+                <strong>Cena Shōjin-ryōri</strong>
+                <p>Cocina vegetariana ritual incluida en el shukubō[cite: 49].</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="kyoto">
+        <div class="card">
+            <h2>Bloque Kioto y Nara (Días 9-14)</h2>
+            <div class="logistics">
+                <strong>Premisas:</strong> Base en Kioto centro. Uso de tarjeta IC para buses y metro[cite: 53, 56].
+            </div>
+            <ul>
+                <li><strong>Día 10:</strong> Fushimi Inari (madrugar: 07:30) + Tōfuku-ji[cite: 61].</li>
+                <li><strong>Día 11:</strong> Excursión a Nara (Tōdai-ji, Parque de los ciervos, Kasuga Taisha)[cite: 63].</li>
+                <li><strong>Día 12:</strong> Higashiyama (Kiyomizu-dera, Sannenzaka) - zona muy masificada[cite: 64, 65].</li>
+                <li><strong>Día 13:</strong> Zen sin masas (Shisendō, Daitoku-ji) - Estrategia para festivo nacional[cite: 66].</li>
+                <li><strong>Día 14:</strong> Arashiyama + Salida a Kanazawa[cite: 67, 68].</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="kanazawa">
+        <div class="card">
+            <h2>Final del Viaje: Kanazawa y Tokio</h2>
+            <div class="logistics">
+                <strong>Gestión crítica:</strong> Reserva obligatoria del bus a Shirakawa-go (Día 16)[cite: 83, 89].
+            </div>
+            <h3>Día 18-22: Tokio y Nikko</h3>
+            <p>Recorrido por Asakusa, Akihabara, Shibuya Sky (reserva online) y excursión a los templos de Nikko.</p>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p>¡Buen viaje a Japón! 🇯🇵</p>
+</footer>
+
 </body>
 </html>
